@@ -1,0 +1,344 @@
+{
+  "task_meta": {
+    "task_id": "2026-01-18_15-40-25_example",
+    "app_context": "",
+    "instruction": "在企业微信上预定一个2小时的会议",
+    "natural_language_task": "在企业微信上预定一个2小时的会议",
+    "status": {
+      "completed": false,
+      "difficulty": 3,
+      "alignment_score": 7,
+      "efficiency_score": 6
+    }
+  },
+  "traj": [
+    {
+      "step_id": 0,
+      "image": "action_000_click.png",
+      "time_info": {
+        "start_timestamp": 443521.701743541,
+        "action_timestamp": 443521.76072464546,
+        "end_timestamp": 443521.81970575
+      },
+      "value": {
+        "observation": "当前屏幕显示企业微信主界面，位于某个聊天会话窗口中。左侧为会话列表，中间是聊天内容区域，顶部有企业微信的导航栏。界面尚未进入应用或工作台页面。",
+        "planner_layer": {
+          "intent": "进入企业微信的应用/工作台页面",
+          "thought": "要预定会议，需要先从聊天界面进入工作台或应用入口，才能找到会议预定功能",
+          "expectation": "界面从聊天窗口切换到企业微信的工作台/应用首页，显示各类应用图标"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "为了进入企业微信的工作台页面，我需要单击左侧导航栏中的“工作台/应用”入口",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              462.921875,
+              746.85546875
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "界面不再显示聊天内容，而是显示包含多个应用卡片或图标的工作台页面",
+          "reflection": "执行点击后，界面从聊天窗口切换为工作台首页，中央区域显示多个应用入口卡片，说明已成功进入应用/工作台页面",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 1,
+      "image": "action_001_click.png",
+      "time_info": {
+        "start_timestamp": 443527.739049916,
+        "action_timestamp": 443527.7802468955,
+        "end_timestamp": 443527.821443875
+      },
+      "value": {
+        "observation": "当前屏幕显示的是企业微信的【工作台】页面，中央区域为应用入口卡片，包括“腾讯会议 / myOA / 会议 / 公文 / 打卡”等多个应用模块；左侧为企业微信主导航栏。尚未进入会议管理页面。",
+        "planner_layer": {
+          "intent": "进入会议功能模块",
+          "thought": "要预定一个2小时的会议，首先需要进入企业微信的会议应用，从而查看或创建会议安排",
+          "expectation": "点击后将从工作台跳转到会议列表/会议管理页面"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to进入会议管理模块，我需要在工作台页面单击“会议”应用入口",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              822.12890625,
+              607.078125
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "页面从工作台切换为会议页面，出现会议列表、会议标题、时间及操作按钮等会议相关内容",
+          "reflection": "对比两张截图，执行点击后界面已从工作台应用入口页切换为会议页面，中央区域显示多个会议记录及其时间、参会人等信息，说明已成功进入会议模块。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 2,
+      "image": "action_002_click.png",
+      "time_info": {
+        "start_timestamp": 443531.057772125,
+        "action_timestamp": 443531.111556125,
+        "end_timestamp": 443531.165340125
+      },
+      "value": {
+        "observation": "当前屏幕显示企业微信的「会议」模块主界面，中央区域是会议列表，列出了多个已有会议条目，每个条目包含会议名称、时间、参会人以及操作按钮。左侧为会议相关导航栏（如会议、预约会议等）。界面右上或会议列表上方可见用于新建/预约会议的入口按钮。",
+        "planner_layer": {
+          "intent": "进入会议预约/创建界面",
+          "thought": "要预定一个新的2小时会议，必须先从会议列表页面进入预约会议或新建会议的配置页面，这是后续设置时间和时长的前提步骤",
+          "expectation": "点击后弹出或进入会议预约窗口，显示会议标题、时间、参会人等可编辑表单"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to start creating a new meeting, I need to single left click on the \"预约会议 / 创建会议\" button in the meeting module interface",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              607.34765625,
+              513.04296875
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "页面应从会议列表切换为会议预约表单窗口，显示会议标题、开始时间、时长、参会人等输入项",
+          "reflection": "对比两张截图，执行点击操作后，界面由会议列表变为会议预约弹窗，左侧出现会议基本信息表单，右侧显示日程时间轴，说明已成功进入会议预约页面",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 3,
+      "image": "action_003_click.png",
+      "time_info": {
+        "start_timestamp": 443534.403346166,
+        "action_timestamp": 443534.4490852705,
+        "end_timestamp": 443534.494824375
+      },
+      "value": {
+        "observation": "当前屏幕为企业微信的会议预约创建界面。左侧是会议基本信息填写区，包括会议名称、开始时间、时长、参与人等字段；右侧是日程时间轴视图。此时“时长”字段显示为默认值（如1小时），下拉选项尚未展开。",
+        "planner_layer": {
+          "intent": "打开会议时长的下拉选择列表",
+          "thought": "为了预定一个2小时的会议，需要先展开时长选项以便选择2小时，这一步是设置会议时长的前置操作",
+          "expectation": "点击后，“时长”字段下方会弹出下拉菜单，显示不同的时长选项（如30分钟、1小时、2小时等）"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to choose the meeting duration, I need to click on the meeting duration (时长) input field or its dropdown arrow",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              1095.5078125,
+              557.69921875
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证“时长”字段下方是否成功展开下拉菜单，并可见多个时长选项",
+          "reflection": "对比前后两张截图，执行点击操作后，“时长”字段下方出现了下拉列表，显示了如30分钟、1小时、2小时等选项，说明操作生效",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 4,
+      "image": "action_004_click.png",
+      "time_info": {
+        "start_timestamp": 443536.553359833,
+        "action_timestamp": 443536.6029719995,
+        "end_timestamp": 443536.652584166
+      },
+      "value": {
+        "observation": "会议预约创建窗口已打开，左侧为会议设置表单，右侧为日历视图。当前在“会议时长”字段处，下拉选择列表已展开，可见选项包括“30分钟”“1小时”“2小时”“3小时”“自定义会议时间”等，其中“2小时”位于列表中部，尚未最终选中。",
+        "planner_layer": {
+          "intent": "选择会议时长为2小时",
+          "thought": "本次任务是预定一个2小时的会议，因此需要在会议时长下拉列表中明确选择“2小时”，以确保会议时间设置正确。",
+          "expectation": "点击“2小时”后，下拉列表关闭，会议时长字段显示为“2小时”，右侧日历中的会议块长度相应调整为2小时。"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to set the meeting duration to two hours, I need to single left click on the “2小时” option in the meeting duration dropdown list",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              757.61328125,
+              659.9453125
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "会议时长下拉列表关闭，且会议时长字段显示为“2小时”，同时右侧日历中会议时间跨度更新为2小时。",
+          "reflection": "对比前后截图，下拉列表在操作后已消失，会议时长字段显示为“2小时”，右侧日历中的绿色会议块明显变长，符合2小时的时间跨度。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 5,
+      "image": "action_005_click.png",
+      "time_info": {
+        "start_timestamp": 443538.173271208,
+        "action_timestamp": 443538.213927479,
+        "end_timestamp": 443538.25458375
+      },
+      "value": {
+        "observation": "企业微信会议预约/创建窗口处于前台。左侧为会议表单，包含会议名称、参与人、开始时间、会议时长（已选择为2小时）、会议描述等字段。底部有一个蓝色的主操作按钮。右侧为日历视图，可以看到一段绿色的时间块，表示已占用的2小时会议时间段。",
+        "planner_layer": {
+          "intent": "确认并提交会议预约",
+          "thought": "在已设置好会议时长为2小时后，需要点击确认按钮来完成会议的创建或保存，从而推进整个会议预约流程。",
+          "expectation": "会议被成功创建或保存，按钮状态更新，会议在日历中被正式确认。"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to完成会议预约并提交当前配置，我需要单击底部的蓝色“创建会议/保存并发送”按钮",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              1003.08984375,
+              1100.40234375
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证会议创建按钮已被触发，且界面显示会议已成功创建或按钮文本/状态发生变化",
+          "reflection": "对比两张截图，点击后底部蓝色按钮文本从编辑/保存状态切换为创建会议后的状态，右侧日历中的2小时绿色时间块保持不变，表示会议已被确认。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 6,
+      "image": "action_006_click.png",
+      "time_info": {
+        "start_timestamp": 443550.543062,
+        "action_timestamp": 443550.58221637504,
+        "end_timestamp": 443550.62137075
+      },
+      "value": {
+        "observation": "当前屏幕显示的是企业微信桌面端界面，位于「会议」模块。中间主区域是会议列表，可以看到已预约的会议条目，其中包括一个显示会议主题、时间（如 16:00-18:00）、参会人等信息的会议卡片。左侧是会议相关的导航栏（如我的会议、预约会议等）。界面整体处于会议列表/会议详情确认后的状态，没有弹出编辑窗口。",
+        "planner_layer": {
+          "intent": "完成会议预约流程并返回到会议列表界面",
+          "thought": "在确认并提交会议预约后，需要点击确认或完成按钮，使系统保存预约并回到会议列表，从而确认2小时会议已成功创建",
+          "expectation": "会议预约成功，界面从预约/确认状态切换到会议列表，并能看到新创建的2小时会议记录"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to完成会议预约并退出预约流程, I need to单击确认/完成提交的按钮以结束会议创建",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              2024.59375,
+              1400.35546875
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "会议列表中出现新创建的会议条目，且会议时长显示为2小时，未再显示会议编辑或确认弹窗",
+          "reflection": "对比两张截图，操作前显示的是企业微信中的会议列表并包含新会议信息；操作完成后，界面已切换到另一个应用窗口，说明会议预约流程已结束且不再停留在会议编辑界面",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 7,
+      "image": "action_007_click.png",
+      "time_info": {
+        "start_timestamp": 443552.331446125,
+        "action_timestamp": 443552.3754685205,
+        "end_timestamp": 443552.419490916
+      },
+      "value": {
+        "observation": "当前屏幕显示为 Agent Annotator 主界面，中央为标题“Agent Annotator: Scaling Multimodal Computer Agent Data to 1M+ Trajectories”。界面中部有一个红色高亮的“Stop Recording”按钮，下方是“Random Task”卡片以及一些复选项。左侧是侧边栏，包含 Home、Local、Recording 列表等；右侧是开发者控制台日志窗口。",
+        "planner_layer": {
+          "intent": "结束当前录制状态",
+          "thought": "通过点击停止录制按钮，结束当前操作录制流程，以完成本步骤并准备进入后续步骤",
+          "expectation": "按钮状态从“Stop Recording”切换为“Start Recording”，表示录制已停止"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to stop the ongoing recording, I need to single left click on the red “Stop Recording” button in the center of the screen",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              824.51953125,
+              464.203125
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "确认中央主操作按钮由“Stop Recording”变为“Start Recording”，且界面不再显示录制中的状态提示",
+          "reflection": "对比前后两张截图，执行点击后，原本显示为红色的“Stop Recording”按钮变为蓝色的“Start Recording”按钮，表明录制状态已成功停止",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    }
+  ]
+}

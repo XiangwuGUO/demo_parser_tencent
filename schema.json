@@ -1,0 +1,64 @@
+{
+    "task_meta": {
+      "task_id": "20240927235321_5855063d-3f37-47a4-ab45-5247adfdb6f7",
+      "app_context": "WPS Office / Excel",
+      "instruction": "在企业微信上预定一个2小时的会议",
+      "natural_language_task": "Could you help me sort this table in Excel...",
+      "status": {
+        "completed": false,
+        "difficulty": 3,
+        "alignment_score": 7,
+        "efficiency_score": 6
+      }
+    },
+    "traj": [
+      {
+        "step_id": 0,
+        "image": "ea83c4aa-a4b1-48af-b439-0de7ee7b8d3f.png",
+        "time_info": {
+          "start_timestamp": 2.19931,
+          "action_timestamp": 2.89,
+          "end_timestamp": 3.78333
+        },
+        "value": {
+          "observation": "I'm looking at a WPS Office Excel spreadsheet. The screen displays a data table with headers in row 1 and data starting in row 2.",
+          "planner_layer": {
+            "intent": "Select the anchor cell for sorting",
+            "thought": "Since this is the first action, I need to focus on the column containing the data to be sorted. I see a number column starting at C2.",
+            "expectation": "The cell C2 should be highlighted with a simplified active border."
+          },
+          "executor_layer": {
+            "action_type": "Click",
+            "action_description": "In order to sort the data in column C, I need to click on the cell C2",
+            "parameters": {
+              "coordinate_system": "normalized_xy or absolute_xy",
+              "coords": [
+                0.1632,
+                0.2711
+              ],
+              "click_count": 1
+            }
+          },
+          "grounding_layer": {
+            "dom_selector": "wps-spreadsheet > sheet[name='Sheet1'] > cell[ref='C2']",
+            "visual_feature": {
+              "text_content": "4500",
+              "icon_context": null,
+              "description": "A grid cell located in the third column, second row containing numeric data."
+            }
+          },
+          "validation_layer": {
+            "pre_wait": 0.5,
+            "post_verification_rule": "OCR(region=selection) == '4500'",
+            "reflection": "The action has successfully selected cell C2. The UI responded with a selection highlight.",
+            "step_correctness": {
+              "is_correct": true,
+              "is_redundant": false
+            }
+          }
+        }
+      }
+    ]
+}
+  
+  

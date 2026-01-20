@@ -1,0 +1,30 @@
+{
+    "system": "Darwin",
+    "release": "25.2.0",
+    "version": "Darwin Kernel Version 25.2.0: Tue Nov 18 21:09:40 PST 2025; root:xnu-12377.61.12~1/RELEASE_ARM64_T6000",
+    "machine": "arm64",
+    "processor": "arm",
+    "screen_width": 2560,
+    "screen_height": 1440,
+    "model": "MacBookPro18,3",
+    "scroll_direction": -1,
+    "audio_config": {
+        "enabled": false,
+        "transcription_service": "whisper",
+        "language": "zh"
+    },
+    "start_time": "2026-01-18 15:40:25",
+    "video_start_timestamp": 443514.961079541,
+    "stop_time": "2026-01-18 15:41:02",
+    "obs_record_state_timings": {
+        "OBS_WEBSOCKET_OUTPUT_STARTING": [
+            443515.004244458
+        ],
+        "OBS_WEBSOCKET_OUTPUT_STARTED": [
+            443515.018052791
+        ],
+        "OBS_WEBSOCKET_OUTPUT_STOPPING": [
+            443553.221962083
+        ]
+    }
+}
