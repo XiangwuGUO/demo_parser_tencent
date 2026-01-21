@@ -176,39 +176,36 @@ recording_folder/
       "step_id": 0,
       "image": "action_000_click.png",
       "time_info": {
-        "start_timestamp": 443521.70,
-        "action_timestamp": 443521.76,
-        "end_timestamp": 443521.82
+        "start_timestamp": 443521.701743541,
+        "action_timestamp": 443521.76072464546,
+        "end_timestamp": 443521.81970575
       },
       "value": {
-        "observation": "屏幕显示企业微信主界面...",
+        "observation": "当前屏幕显示企业微信主界面，位于某个聊天会话窗口中。左侧为会话列表，中间是聊天内容区域，顶部有企业微信的导航栏。界面尚未进入应用或工作台页面。",
         "planner_layer": {
-          "intent": "打开会议功能",
-          "thought": "要预定会议，首先需要进入会议模块",
-          "expectation": "点击后将显示会议相关选项"
+          "intent": "进入企业微信的应用/工作台页面",
+          "thought": "要预定会议，需要先从聊天界面进入工作台或应用入口，才能找到会议预定功能",
+          "expectation": "界面从聊天窗口切换到企业微信的工作台/应用首页，显示各类应用图标"
         },
         "executor_layer": {
           "action_type": "Click",
-          "target_description": "底部导航栏的'会议'按钮",
+          "action_description": "为了进入企业微信的工作台页面，我需要单击左侧导航栏中的“工作台/应用”入口",
           "parameters": {
-            "coordinate_system": "normalized_xy",
-            "coords": [0.5, 0.95],
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              462.921875,
+              746.85546875
+            ],
             "click_count": 1
-          },
-          "executable_code": "pyautogui.click(x=0.5, y=0.95)"
+          }
         },
         "grounding_layer": {
-          "dom_selector": "wecom > navigation > tab[name='会议']",
-          "visual_feature": {
-            "text_content": "会议",
-            "icon_context": "日历图标",
-            "description": "底部导航栏中的会议入口按钮"
-          }
+          "visual_feature": {}
         },
         "validation_layer": {
           "pre_wait": 0.5,
-          "post_verification_rule": "检查是否显示会议列表页面",
-          "reflection": "点击后界面切换到会议页面，显示了预定会议按钮",
+          "post_verification_rule": "界面不再显示聊天内容，而是显示包含多个应用卡片或图标的工作台页面",
+          "reflection": "执行点击后，界面从聊天窗口切换为工作台首页，中央区域显示多个应用入口卡片，说明已成功进入应用/工作台页面",
           "step_correctness": {
             "is_correct": true,
             "is_redundant": false
