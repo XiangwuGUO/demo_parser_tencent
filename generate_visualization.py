@@ -528,7 +528,9 @@ def generate_visualization_for_recording(recording_path, output_base_dir="visual
         
         # 计算该 action 在视频中的时间点（取中间时刻）
         start_time = action.get('start_time', 0)
-        end_time = action.get('end_time', start_time)
+        end_time = action.get('end_time')
+        if end_time is None or end_time == "":
+            end_time = start_time
         mid_time = (start_time + end_time) / 2
         
         # 转换为视频帧位置

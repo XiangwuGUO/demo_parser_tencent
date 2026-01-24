@@ -113,8 +113,10 @@ def extract_action_screenshots(recording_path):
         action_id = action.get('id', i-1)
         action_type = action.get('action', 'unknown')
         
-        # 使用 end_time 作为时间点
-        end_time = action.get('end_time', action.get('start_time', 0))
+        # 使用 end_time 作为时间点；为空时回退到 start_time
+        end_time = action.get('end_time')
+        if end_time is None or end_time == "":
+            end_time = action.get('start_time', 0)
         
         # 转换为视频帧位置
         video_time = end_time - video_start_time
