@@ -177,6 +177,63 @@ class TrajectoryOutput(BaseModel):
         )
 
 
+# ============== 子任务分割模型 ==============
+
+class Subtask(BaseModel):
+    """子任务"""
+    subtask_id: int = Field(..., description="子任务序号，从0开始")
+    sub_instruction: str = Field(..., description="子任务的自然语言指令")
+    subtask_complete_flag: str = Field(
+        ...,
+        description="子任务完成条件的描述，说明什么样的状态代表该子任务已完成"
+    )
+    intent_summary: str = Field(..., description="子任务的意图总结")
+    step_range: tuple[int, int] = Field(..., description="包含的step范围 [start, end]")
+    confidence: float = Field(default=1.0, ge=0, le=1, description="分割置信度")
+    steps: list[StepCaption] = Field(default_factory=list, description="子任务包含的步骤列表")
+
+
+class SegmentationMeta(BaseModel):
+    """分割元信息"""
+    method: str = Field(default="llm", description="分割方法: llm/heuristic/hybrid")
+    model: Optional[str] = Field(default=None, description="使用的模型")
+    total_subtasks: int = Field(..., description="子任务总数")
+    total_steps: int = Field(..., description="步骤总数")
+
+
+class TrajectoryOutputV2(BaseModel):
+    """增强版轨迹输出，包含子任务分割"""
+    task_meta: TaskMeta
+    subtasks: list[Subtask] = Field(default_factory=list)
+    traj: list[StepCaption] = Field(default_factory=list)
+    segmentation_meta: Optional[SegmentationMeta] = None
+
+    @property
+    def flat_steps(self) -> list[StepCaption]:
+        """返回扁平化的步骤列表"""
+        return self.traj
+
+    def get_subtask_steps(self, subtask_id: int) -> list[StepCaption]:
+        """获取指定子任务的步骤"""
+        if 0 <= subtask_id < len(self.subtasks):
+            return self.subtasks[subtask_id].steps
+        return []
+
+    def to_json(self, indent: int = 2, ensure_ascii: bool = False) -> str:
+        """转换为 JSON 字符串"""
+        return self.model_dump_json(indent=indent, exclude_none=True)
+
+    def save(self, path: str) -> None:
+        """保存到文件"""
+        import json
+        from pathlib import Path
+
+        Path(path).write_text(
+            json.dumps(self.model_dump(exclude_none=True), indent=2, ensure_ascii=False),
+            encoding="utf-8"
+        )
+
+
 # ============== API 响应模型 ==============
 
 class LLMExecutorLayer(BaseModel):

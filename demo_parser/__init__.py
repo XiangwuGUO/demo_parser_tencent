@@ -10,8 +10,11 @@ from .models import (
     ActionEvent,
     StepCaption,
     TrajectoryOutput,
+    TrajectoryOutputV2,
     TaskMeta,
+    Subtask,
 )
+from .subtask_segmenter import SubtaskSegmenter
 
 __version__ = "0.1.0"
 __all__ = [
@@ -20,5 +23,8 @@ __all__ = [
     "ActionEvent",
     "StepCaption",
     "TrajectoryOutput",
+    "TrajectoryOutputV2",
     "TaskMeta",
+    "Subtask",
+    "SubtaskSegmenter",
 ]

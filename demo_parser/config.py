@@ -71,11 +71,22 @@ class OutputConfig:
 
 
 @dataclass
+class SegmentationConfig:
+    """子任务分割配置"""
+    # LLM 配置
+    llm_model: Optional[str] = None  # 默认使用主配置的 model
+
+    # 输出配置
+    output_filename: str = "trajectory_with_subtasks.json"
+
+
+@dataclass
 class Config:
     """主配置类"""
     api: APIConfig = field(default_factory=APIConfig)
     processing: ProcessingConfig = field(default_factory=ProcessingConfig)
     output: OutputConfig = field(default_factory=OutputConfig)
+    segmentation: SegmentationConfig = field(default_factory=SegmentationConfig)
 
     @classmethod
     def from_dict(cls, data: dict) -> "Config":
@@ -88,6 +99,7 @@ class Config:
             api=APIConfig(**api_data) if api_data else APIConfig(),
             processing=ProcessingConfig(**data.get("processing", {})),
             output=OutputConfig(**data.get("output", {})),
+            segmentation=SegmentationConfig(**data.get("segmentation", {})),
         )
 
     @classmethod
@@ -146,6 +158,10 @@ class Config:
                 "indent": self.output.indent,
                 "ensure_ascii": self.output.ensure_ascii,
                 "output_filename": self.output.output_filename,
+            },
+            "segmentation": {
+                "llm_model": self.segmentation.llm_model,
+                "output_filename": self.segmentation.output_filename,
             },
         }
 

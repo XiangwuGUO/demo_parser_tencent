@@ -14,6 +14,8 @@ from .config import Config, APIProvider
 from .processor import TrajectoryProcessor
 from .prompt_builder import get_prompt_builder
 from .data_loader import load_recording
+from .subtask_segmenter import SubtaskSegmenter
+from .models import TrajectoryOutput
 
 
 def setup_logging(verbose: bool = False) -> None:
@@ -95,6 +97,75 @@ def cmd_process(args: argparse.Namespace) -> int:
         return 1
     except Exception as e:
         logger.exception(f"处理失败: {e}")
+        return 1
+
+
+def cmd_segment(args: argparse.Namespace) -> int:
+    """对已处理的轨迹进行子任务分割"""
+    setup_logging(args.verbose)
+    logger = logging.getLogger(__name__)
+
+    # 创建配置
+    config_path = Path(args.config) if getattr(args, "config", None) else None
+    if config_path and config_path.exists():
+        config = Config.from_file(config_path)
+        logger.info(f"已加载配置文件: {config_path}")
+    elif Path("config.yaml").exists():
+        config = Config.from_file("config.yaml")
+        logger.info("已加载配置文件: config.yaml")
+    else:
+        config = Config()
+
+    # CLI 参数覆盖配置
+    if args.api_key:
+        config.api.api_key = args.api_key
+    if getattr(args, "api_user", None):
+        config.api.api_user = args.api_user
+    if args.api_base:
+        config.api.api_base = args.api_base
+
+    # 检查 API 配置
+    if not config.api.api_key:
+        logger.error("需要 API key")
+        return 1
+    if not config.api.api_user:
+        logger.error("需要 API user")
+        return 1
+    if not config.api.api_base:
+        logger.error("需要 API base")
+        return 1
+
+    # 加载轨迹文件
+    recording_path = Path(args.recording_path)
+    trajectory_path = recording_path / "trajectory_captioned.json"
+    if not trajectory_path.exists():
+        logger.error(f"轨迹文件不存在: {trajectory_path}")
+        return 1
+
+    try:
+        # 执行分割
+        segmenter = SubtaskSegmenter(config=config)
+        enhanced = segmenter.segment_from_file(str(trajectory_path))
+
+        # 保存结果
+        output_path = args.output or recording_path / config.segmentation.output_filename
+        enhanced.save(str(output_path))
+
+        print(f"\n分割完成！")
+        print(f"  输出文件: {output_path}")
+        print(f"  子任务数: {len(enhanced.subtasks)}")
+        print(f"  步骤总数: {len(enhanced.traj)}")
+
+        # 显示子任务摘要
+        print("\n子任务摘要:")
+        for subtask in enhanced.subtasks:
+            print(f"  [{subtask.subtask_id}] {subtask.sub_instruction}")
+            print(f"      步骤: {subtask.step_range[0]}-{subtask.step_range[1]}")
+
+        return 0
+
+    except Exception as e:
+        logger.exception(f"分割失败: {e}")
         return 1
 
 
@@ -198,6 +269,16 @@ def main() -> int:
     )
     process_parser.add_argument("-q", "--quiet", action="store_true", help="安静模式，不显示进度")
     process_parser.set_defaults(func=cmd_process)
+
+    # segment 命令
+    segment_parser = subparsers.add_parser("segment", help="对已处理的轨迹进行子任务分割")
+    segment_parser.add_argument("recording_path", help="录制文件夹路径")
+    segment_parser.add_argument("-o", "--output", help="输出文件路径")
+    segment_parser.add_argument("--config", help="配置文件路径")
+    segment_parser.add_argument("--api-key", help="API key")
+    segment_parser.add_argument("--api-user", help="API user")
+    segment_parser.add_argument("--api-base", help="API base URL")
+    segment_parser.set_defaults(func=cmd_segment)
 
     # validate 命令
     validate_parser = subparsers.add_parser("validate", help="验证录制数据完整性")
