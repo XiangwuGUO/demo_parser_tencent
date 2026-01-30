@@ -202,16 +202,18 @@ class SegmentationMeta(BaseModel):
 
 
 class TrajectoryOutputV2(BaseModel):
-    """增强版轨迹输出，包含子任务分割"""
+    """增强版轨迹输出，包含子任务分割（所有步骤存储在 subtasks 中）"""
     task_meta: TaskMeta
     subtasks: list[Subtask] = Field(default_factory=list)
-    traj: list[StepCaption] = Field(default_factory=list)
     segmentation_meta: Optional[SegmentationMeta] = None
 
     @property
-    def flat_steps(self) -> list[StepCaption]:
-        """返回扁平化的步骤列表"""
-        return self.traj
+    def traj(self) -> list[StepCaption]:
+        """返回扁平化的步骤列表（从 subtasks 中提取，按 step_id 排序）"""
+        all_steps = []
+        for subtask in self.subtasks:
+            all_steps.extend(subtask.steps)
+        return sorted(all_steps, key=lambda s: s.step_id)
 
     def get_subtask_steps(self, subtask_id: int) -> list[StepCaption]:
         """获取指定子任务的步骤"""

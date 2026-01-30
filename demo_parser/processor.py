@@ -7,7 +7,7 @@
 import json
 import logging
 from pathlib import Path
-from typing import Callable, Iterator
+from typing import Callable, Iterator, Union
 
 from .config import Config, DEFAULT_CONFIG
 from .data_loader import RecordingLoader, load_recording
@@ -18,6 +18,7 @@ from .models import (
     ActionEvent,
     StepCaption,
     TrajectoryOutput,
+    TrajectoryOutputV2,
 )
 
 logger = logging.getLogger(__name__)
@@ -30,6 +31,7 @@ class TrajectoryProcessor:
         self,
         config: Config | None = None,
         prompt_builder: PromptBuilder | None = None,
+        enable_segmentation: bool = True,
     ):
         """
         初始化处理器
@@ -37,10 +39,21 @@ class TrajectoryProcessor:
         Args:
             config: 配置对象，为 None 则使用默认配置
             prompt_builder: Prompt 构建器，为 None 则使用默认构建器
+            enable_segmentation: 是否启用子任务分割，默认启用
         """
         self.config = config or DEFAULT_CONFIG
         self.prompt_builder = prompt_builder or get_prompt_builder("default")
         self.vision_api = VisionAPI(self.config.api)
+        self.enable_segmentation = enable_segmentation
+        self._segmenter = None
+
+    @property
+    def segmenter(self):
+        """延迟初始化子任务分割器"""
+        if self._segmenter is None:
+            from .subtask_segmenter import SubtaskSegmenter
+            self._segmenter = SubtaskSegmenter(self.config)
+        return self._segmenter
 
     def process_recording(
         self,
@@ -48,7 +61,7 @@ class TrajectoryProcessor:
         instruction: str,
         app_context: str = "",
         progress_callback: Callable[[int, int, str], None] | None = None,
-    ) -> TrajectoryOutput:
+    ) -> Union[TrajectoryOutput, TrajectoryOutputV2]:
         """
         处理单个录制
 
@@ -59,7 +72,7 @@ class TrajectoryProcessor:
             progress_callback: 进度回调函数 (current, total, message)
 
         Returns:
-            TrajectoryOutput 实例
+            TrajectoryOutputV2（启用分割时）或 TrajectoryOutput 实例
         """
         recording_path = Path(recording_path)
         logger.info(f"开始处理录制: {recording_path}")
@@ -147,6 +160,13 @@ class TrajectoryProcessor:
         output = create_trajectory_output(task_meta, steps)
 
         logger.info(f"录制处理完成，共 {len(steps)} 个步骤")
+
+        # 子任务分割
+        if self.enable_segmentation:
+            logger.info("开始子任务分割...")
+            output = self.segmenter.segment(output)
+            logger.info(f"子任务分割完成，共 {len(output.subtasks)} 个子任务")
+
         return output
 
     def process_and_save(

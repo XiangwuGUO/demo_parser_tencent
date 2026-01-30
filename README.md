@@ -1,12 +1,13 @@
 # Demo Parser - Trajectory Caption Generator
 
-使用 Vision LLM 为 GUI 操作轨迹生成结构化标注数据。
+使用 Vision LLM 为 GUI 操作轨迹生成结构化标注数据，并自动进行子任务分割。
 
 ## 功能特性
 
 - 自动分析屏幕截图，生成 observation、planner_layer、executor_layer、validation_layer 标注
+- **子任务自动分割**：使用 LLM 将扁平步骤序列智能划分为层次化子任务结构
 - **红色十字准线标记**：在 action 截图上自动绘制红色十字线，精确标记鼠标实际点击位置
-- 支持多种 LLM 提供商：OpenAI、Azure OpenAI、Anthropic Claude、自定义 API
+- 支持公司内部 LLM API
 - 灵活的 Prompt 模板系统，支持自定义
 - 完整的 CLI 工具和 Python API
 - 自动重试和错误处理
@@ -90,16 +91,27 @@ uv run python -m demo_parser process "C:\Users\zihangjiang\workspace\Demo_parser
 from demo_parser import TrajectoryProcessor, Config
 
 # 方式一：使用默认配置（从环境变量读取 API key）
+# 默认启用子任务分割，返回 TrajectoryOutputV2
 processor = TrajectoryProcessor()
 output = processor.process_recording(
     recording_path="./recording_folder",
     instruction="在企业微信上预定一个2小时的会议",
 )
+
+# 访问子任务
+print(f"子任务数: {len(output.subtasks)}")
+for subtask in output.subtasks:
+    print(f"[Subtask {subtask.subtask_id}] {subtask.sub_instruction}")
+    print(f"  步骤范围: {subtask.step_range}")
+
 output.save("output.json")
 
 # 方式二：从配置文件加载（推荐）
 config = Config.from_file("config.yaml")
 processor = TrajectoryProcessor(config=config)
+
+# 方式三：禁用子任务分割（只生成扁平步骤）
+processor = TrajectoryProcessor(config=config, enable_segmentation=False)
 ```
 
 ### 5. 带进度回调
@@ -157,11 +169,13 @@ recording_folder/
 
 ## 输出数据格式
 
+输出为 `TrajectoryOutputV2` 格式，所有步骤存储在 `subtasks` 中（无冗余的顶层 `traj` 字段）：
+
 ```json
 {
   "task_meta": {
-    "task_id": "2026-01-18_15-40-25_c4a9faf7-d148-451c-a142-a153516feceb",
-    "app_context": "企业微信",
+    "task_id": "2026-01-22_21-05-23_example",
+    "app_context": "",
     "instruction": "在企业微信上预定一个2小时的会议",
     "natural_language_task": "在企业微信上预定一个2小时的会议",
     "status": {
@@ -171,49 +185,58 @@ recording_folder/
       "efficiency_score": 6
     }
   },
-  "traj": [
+  "subtasks": [
     {
-      "step_id": 0,
-      "image": "action_000_click.png",
-      "time_info": {
-        "start_timestamp": 443521.701743541,
-        "action_timestamp": 443521.76072464546,
-        "end_timestamp": 443521.81970575
-      },
-      "value": {
-        "observation": "当前屏幕显示企业微信主界面，位于某个聊天会话窗口中。左侧为会话列表，中间是聊天内容区域，顶部有企业微信的导航栏。界面尚未进入应用或工作台页面。",
-        "planner_layer": {
-          "intent": "进入企业微信的应用/工作台页面",
-          "thought": "要预定会议，需要先从聊天界面进入工作台或应用入口，才能找到会议预定功能",
-          "expectation": "界面从聊天窗口切换到企业微信的工作台/应用首页，显示各类应用图标"
-        },
-        "executor_layer": {
-          "action_type": "Click",
-          "action_description": "为了进入企业微信的工作台页面，我需要单击左侧导航栏中的“工作台/应用”入口",
-          "parameters": {
-            "coordinate_system": "absolute_xy",
-            "coords": [
-              462.921875,
-              746.85546875
-            ],
-            "click_count": 1
-          }
-        },
-        "grounding_layer": {
-          "visual_feature": {}
-        },
-        "validation_layer": {
-          "pre_wait": 0.5,
-          "post_verification_rule": "界面不再显示聊天内容，而是显示包含多个应用卡片或图标的工作台页面",
-          "reflection": "执行点击后，界面从聊天窗口切换为工作台首页，中央区域显示多个应用入口卡片，说明已成功进入应用/工作台页面",
-          "step_correctness": {
-            "is_correct": true,
-            "is_redundant": false
+      "subtask_id": 0,
+      "sub_instruction": "打开浏览器并访问 cost.woa.com，完成腾讯账号登录",
+      "subtask_complete_flag": "浏览器成功跳转并显示 cost.woa.com 首页",
+      "intent_summary": "进入企业内部系统并完成身份认证",
+      "step_range": [0, 2],
+      "confidence": 0.97,
+      "steps": [
+        {
+          "step_id": 0,
+          "image": "action_000_click.png",
+          "time_info": { "start_timestamp": 15198.21, "action_timestamp": 15198.26, "end_timestamp": 15198.31 },
+          "value": {
+            "observation": "屏幕显示 Chrome 浏览器的新标签页...",
+            "planner_layer": {
+              "intent": "将浏览器焦点放到地址栏",
+              "thought": "需要先确保浏览器处于可输入状态",
+              "expectation": "地址栏获得焦点"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "单击浏览器顶部的地址栏区域",
+              "parameters": { "coordinate_system": "absolute_xy", "coords": [1325.0, 165.0], "click_count": 1 }
+            },
+            "grounding_layer": { "visual_feature": {} },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "地址栏应处于激活状态",
+              "reflection": "页面整体布局没有明显变化",
+              "step_correctness": { "is_correct": true, "is_redundant": false }
+            }
           }
         }
-      }
+      ]
+    },
+    {
+      "subtask_id": 1,
+      "sub_instruction": "进入会议预定功能",
+      "subtask_complete_flag": "会议预定界面显示",
+      "intent_summary": "导航到会议预定入口",
+      "step_range": [3, 5],
+      "confidence": 0.95,
+      "steps": [...]
     }
-  ]
+  ],
+  "segmentation_meta": {
+    "method": "llm",
+    "model": "api_azure_openai_gpt-5.2-chat-latest",
+    "total_subtasks": 7,
+    "total_steps": 36
+  }
 }
 ```
 
@@ -302,17 +325,20 @@ class MyVisionClient(VisionAPIClient):
 
 ```
 demo_parser/
-├── __init__.py          # 模块入口
-├── __main__.py          # CLI 入口点
-├── config.py            # 配置管理
-├── models.py            # Pydantic 数据模型
-├── data_loader.py       # 数据加载
-├── prompt_builder.py    # Prompt 构建
-├── vision_api.py        # Vision API 封装
-├── schema_converter.py  # Schema 转换
-├── processor.py         # 主处理逻辑
-├── main.py              # CLI 实现
-└── requirements.txt     # 依赖
+├── __init__.py              # 模块入口
+├── __main__.py              # CLI 入口点
+├── config.py                # 配置管理
+├── models.py                # Pydantic 数据模型
+├── data_loader.py           # 数据加载
+├── prompt_builder.py        # Prompt 构建
+├── vision_api.py            # Vision API 封装
+├── schema_converter.py      # Schema 转换
+├── processor.py             # 主处理逻辑（含子任务分割）
+├── subtask_segmenter.py     # 子任务分割器
+├── segmentation_prompts.py  # 分割 Prompt 模板
+├── internal_api.py          # 公司内部 API 封装
+├── main.py                  # CLI 实现
+└── requirements.txt         # 依赖
 ```
 
 ## 常见问题

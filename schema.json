@@ -1,64 +1,123 @@
 {
-    "task_meta": {
-      "task_id": "20240927235321_5855063d-3f37-47a4-ab45-5247adfdb6f7",
-      "app_context": "WPS Office / Excel",
-      "instruction": "在企业微信上预定一个2小时的会议",
-      "natural_language_task": "Could you help me sort this table in Excel...",
-      "status": {
-        "completed": false,
-        "difficulty": 3,
-        "alignment_score": 7,
-        "efficiency_score": 6
-      }
-    },
-    "traj": [
-      {
-        "step_id": 0,
-        "image": "ea83c4aa-a4b1-48af-b439-0de7ee7b8d3f.png",
-        "time_info": {
-          "start_timestamp": 2.19931,
-          "action_timestamp": 2.89,
-          "end_timestamp": 3.78333
+  "task_meta": {
+    "task_id": "20240927235321_5855063d-3f37-47a4-ab45-5247adfdb6f7",
+    "app_context": "WPS Office / Excel",
+    "instruction": "在企业微信上预定一个2小时的会议",
+    "natural_language_task": "Could you help me sort this table in Excel...",
+    "status": {
+      "completed": false,
+      "difficulty": 3,
+      "alignment_score": 7,
+      "efficiency_score": 6
+    }
+  },
+  "subtasks": [
+    {
+      "subtask_id": 0,
+      "sub_instruction": "打开浏览器并访问目标网站",
+      "subtask_complete_flag": "浏览器成功跳转并显示目标页面",
+      "intent_summary": "进入系统并完成准备工作",
+      "step_range": [0, 2],
+      "confidence": 0.97,
+      "steps": [
+        {
+          "step_id": 0,
+          "image": "action_000_click.png",
+          "time_info": {
+            "start_timestamp": 2.19931,
+            "action_timestamp": 2.89,
+            "end_timestamp": 3.78333
+          },
+          "value": {
+            "observation": "I'm looking at a WPS Office Excel spreadsheet. The screen displays a data table with headers in row 1 and data starting in row 2.",
+            "planner_layer": {
+              "intent": "Select the anchor cell for sorting",
+              "thought": "Since this is the first action, I need to focus on the column containing the data to be sorted.",
+              "expectation": "The cell C2 should be highlighted with a simplified active border."
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to sort the data in column C, I need to click on the cell C2",
+              "parameters": {
+                "coordinate_system": "normalized_xy or absolute_xy",
+                "coords": [0.1632, 0.2711],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "dom_selector": "wps-spreadsheet > sheet[name='Sheet1'] > cell[ref='C2']",
+              "visual_feature": {
+                "text_content": "4500",
+                "icon_context": null,
+                "description": "A grid cell located in the third column, second row containing numeric data."
+              }
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "OCR(region=selection) == '4500'",
+              "reflection": "The action has successfully selected cell C2. The UI responded with a selection highlight.",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
         },
-        "value": {
-          "observation": "I'm looking at a WPS Office Excel spreadsheet. The screen displays a data table with headers in row 1 and data starting in row 2.",
-          "planner_layer": {
-            "intent": "Select the anchor cell for sorting",
-            "thought": "Since this is the first action, I need to focus on the column containing the data to be sorted. I see a number column starting at C2.",
-            "expectation": "The cell C2 should be highlighted with a simplified active border."
+        {
+          "step_id": 1,
+          "image": "action_001_type.png",
+          "time_info": {
+            "start_timestamp": 4.5,
+            "action_timestamp": 5.2,
+            "end_timestamp": 6.1
           },
-          "executor_layer": {
-            "action_type": "Click",
-            "action_description": "In order to sort the data in column C, I need to click on the cell C2",
-            "parameters": {
-              "coordinate_system": "normalized_xy or absolute_xy",
-              "coords": [
-                0.1632,
-                0.2711
-              ],
-              "click_count": 1
-            }
-          },
-          "grounding_layer": {
-            "dom_selector": "wps-spreadsheet > sheet[name='Sheet1'] > cell[ref='C2']",
-            "visual_feature": {
-              "text_content": "4500",
-              "icon_context": null,
-              "description": "A grid cell located in the third column, second row containing numeric data."
-            }
-          },
-          "validation_layer": {
-            "pre_wait": 0.5,
-            "post_verification_rule": "OCR(region=selection) == '4500'",
-            "reflection": "The action has successfully selected cell C2. The UI responded with a selection highlight.",
-            "step_correctness": {
-              "is_correct": true,
-              "is_redundant": false
+          "value": {
+            "observation": "The browser address bar is now focused...",
+            "planner_layer": {
+              "intent": "Navigate to the target website",
+              "thought": "Need to enter the URL to access the system",
+              "expectation": "Browser should load the target page"
+            },
+            "executor_layer": {
+              "action_type": "Type",
+              "action_description": "In order to navigate to the website, I need to type the URL",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [500, 50],
+                "click_count": 1,
+                "text": "cost.woa.com"
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "Browser navigates to the target page",
+              "reflection": "The page loaded successfully",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
             }
           }
         }
-      }
-    ]
+      ]
+    },
+    {
+      "subtask_id": 1,
+      "sub_instruction": "进入会议预定功能模块",
+      "subtask_complete_flag": "会议预定界面显示",
+      "intent_summary": "导航到会议预定入口",
+      "step_range": [3, 5],
+      "confidence": 0.95,
+      "steps": []
+    }
+  ],
+  "segmentation_meta": {
+    "method": "llm",
+    "model": "api_azure_openai_gpt-5.2-chat-latest",
+    "total_subtasks": 2,
+    "total_steps": 6
+  }
 }
-  
-  

@@ -1,0 +1,3067 @@
+{
+  "task_meta": {
+    "task_id": "2026-01-22_21-05-23_example",
+    "app_context": "",
+    "instruction": "在企业微信上预定一个2小时的会议",
+    "natural_language_task": "在企业微信上预定一个2小时的会议",
+    "status": {
+      "completed": false,
+      "difficulty": 3,
+      "alignment_score": 7,
+      "efficiency_score": 6
+    }
+  },
+  "subtasks": [
+    {
+      "subtask_id": 0,
+      "sub_instruction": "打开浏览器并访问 cost.woa.com，完成腾讯账号登录",
+      "subtask_complete_flag": "浏览器成功跳转并显示 cost.woa.com 首页，出现功能入口卡片和用户信息区域",
+      "intent_summary": "进入企业内部系统并完成身份认证，为后续操作做准备",
+      "step_range": [
+        0,
+        2
+      ],
+      "confidence": 0.97,
+      "steps": [
+        {
+          "step_id": 0,
+          "image": "action_000_click.png",
+          "time_info": {
+            "start_timestamp": 15198.2140125,
+            "action_timestamp": 15198.265535800001,
+            "end_timestamp": 15198.3170591
+          },
+          "value": {
+            "observation": "屏幕显示的是 Chrome 浏览器的“New tab”新标签页，处于 Guest（访客）模式。顶部是地址栏，提示文字为“Press Tab then Enter to ask AI Mode”，右侧有“AI Mode”按钮和 Guest 图标。页面中央显示“You're browsing as a Guest”的说明文字。底部是 Windows 任务栏，包含多个应用图标。未看到任何弹窗或输入光标的明显变化。",
+            "planner_layer": {
+              "intent": "将浏览器焦点放到地址栏，为后续访问企业微信相关页面做准备",
+              "thought": "在开始预定会议之前，需要先确保浏览器处于可输入状态，点击地址栏是最基础的准备步骤",
+              "expectation": "地址栏获得焦点，可以开始输入网址或搜索内容"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "为了将浏览器的输入焦点移动到地址栏，我需要单击浏览器顶部的地址栏区域",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  1325.0,
+                  165.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "地址栏应处于激活状态，能够接受键盘输入（通常会显示光标或高亮）",
+              "reflection": "对比前后两张截图，页面整体布局和内容没有发生明显变化，地址栏文本保持一致，焦点变化在截图中不可直观确认。",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 1,
+          "image": "action_001_type.png",
+          "time_info": {
+            "start_timestamp": 15199.6043593,
+            "action_timestamp": 15201.635867199999,
+            "end_timestamp": 15203.6673751
+          },
+          "value": {
+            "observation": "The browser is open in Guest mode. In the first screen, the Chrome address bar is focused with the URL \"cost.woa.com\" entered, and the page shows a blank new tab background with a Guest browsing notice. In the second screen, the browser has navigated to a Tencent authentication page displaying a login interface with the Tencent logo, options for Quick login or Account login, a language selector, and a prominent blue \"Quick login\" button for a currently signed-in account.",
+            "planner_layer": {
+              "intent": "Navigate to the cost.woa.com website",
+              "thought": "Accessing cost.woa.com is a necessary entry point to reach Tencent enterprise services and eventually proceed to Enterprise WeChat for meeting scheduling",
+              "expectation": "After entering the URL and pressing Enter, the browser should load the corresponding Tencent login or redirect page"
+            },
+            "executor_layer": {
+              "action_type": "Type",
+              "action_description": "In order to open the cost.woa.com website, I need to type \"cost.woa.com\" into the browser address bar and press Enter",
+              "parameters": {
+                "coordinate_system": "normalized_xy",
+                "coords": [
+                  0.0,
+                  0.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "Verify that the browser navigates away from the new tab page and loads a Tencent login or authentication page related to cost.woa.com",
+              "reflection": "Comparing the two screenshots, the page transitions from a blank Guest new tab with the typed URL to a fully loaded Tencent login page with authentication options, indicating successful navigation",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 2,
+          "image": "action_002_click.png",
+          "time_info": {
+            "start_timestamp": 15205.9227128,
+            "action_timestamp": 15205.952210899999,
+            "end_timestamp": 15205.981709
+          },
+          "value": {
+            "observation": "The browser is displaying a Tencent login page redirected from cost.woa.com. The page shows the Tencent logo, options for Quick login and Account login, a language selector set to English, and a central login card indicating a currently signed-in account with a blue \"Quick login\" button. The mouse cursor is positioned over the \"Quick login\" button. After the action, the browser navigates to cost.woa.com, showing a new page with a light gray background and a loading indicator, indicating the system is loading the main application.",
+            "planner_layer": {
+              "intent": "Authenticate and log into the cost.woa.com system using the existing Tencent account session",
+              "thought": "Logging in is required to access enterprise WeChat features, including meeting reservation. Using quick login accelerates entry into the system.",
+              "expectation": "After clicking Quick login, the system should authenticate the user and redirect to the cost.woa.com homepage or dashboard."
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to log into the cost.woa.com system, I need to single left click the blue \"Quick login\" button on the Tencent login page",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  1617.0,
+                  1471.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "The login is successful if the page URL changes to cost.woa.com and the login screen is replaced by a loading or homepage interface.",
+              "reflection": "Comparing the screenshots, the login page disappears after the click, and the browser navigates to cost.woa.com with a loading screen, indicating that authentication and redirection are in progress.",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "subtask_id": 1,
+      "sub_instruction": "浏览首页并进入报销申请功能入口",
+      "subtask_complete_flag": "页面从首页切换到“报销申请”表单页面，显示基础信息、报销费用信息等模块",
+      "intent_summary": "从系统首页进入具体的业务功能模块",
+      "step_range": [
+        3,
+        4
+      ],
+      "confidence": 0.95,
+      "steps": [
+        {
+          "step_id": 3,
+          "image": "action_003_scroll.png",
+          "time_info": {
+            "start_timestamp": 15210.4633907,
+            "action_timestamp": 15210.642766,
+            "end_timestamp": 15210.822141300001
+          },
+          "value": {
+            "observation": "The browser is open on the cost.woa.com home page after login. The top banner displays a promotional notice about the employee reimbursement system upgrade with a cartoon penguin illustration. Below the banner are large functional tiles including \"招待及交通费用报销\", \"其他报销\", and \"经费报销\". On the right side, a user information panel and vertical toolbar are visible. The upper part of the \"个人工作台\" section is partially visible near the bottom of the screen.",
+            "planner_layer": {
+              "intent": "View more content below the current visible area of the homepage",
+              "thought": "Scrolling down helps expose additional functional modules or personal workspace information that may be needed to proceed toward finding meeting-related or workflow entry points",
+              "expectation": "More of the lower page content, especially the personal workspace or additional cards, becomes visible after scrolling"
+            },
+            "executor_layer": {
+              "action_type": "Scroll",
+              "action_description": "In order to reveal more modules and information below the homepage banner, I need to scroll down twice on the main page content area",
+              "parameters": {
+                "coordinate_system": "normalized_xy",
+                "coords": [
+                  0.0,
+                  0.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "After scrolling, new lower-page elements such as additional personal workspace cards or lists should appear while top content moves upward",
+              "reflection": "Comparing the two screenshots, the page content shifts upward, and more of the \"个人工作台\" section and its status cards become visible, indicating the scroll action took effect",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 4,
+          "image": "action_004_click.png",
+          "time_info": {
+            "start_timestamp": 15211.2326146,
+            "action_timestamp": 15211.28831195,
+            "end_timestamp": 15211.3440093
+          },
+          "value": {
+            "observation": "当前屏幕显示 cost.woa.com 首页，顶部为浏览器地址栏与站点横幅，中部有多个功能入口卡片，包括“招待及交通费用报销”“其他报销”“经费报销”等模块，下方是个人工作台统计信息。页面为费用与报销相关的系统首页。",
+            "planner_layer": {
+              "intent": "进入报销申请页面",
+              "thought": "为了后续在系统中进行与会议相关的费用或流程操作，需要从首页点击报销相关入口，进入具体的报销申请表单页面",
+              "expectation": "页面从首页跳转到报销申请表单页面，显示基础信息与报销费用填写区域"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to进入报销申请流程，我需要单击首页中的报销相关功能入口卡片",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  889.0,
+                  1080.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "验证浏览器地址是否变为报销申请相关路径，并且页面中出现“基础信息”“报销费用信息”等表单区域",
+              "reflection": "对比两张截图，操作后页面已从首页切换为报销申请页面，显示申请人、部门、机构等基础信息字段，以及电子发票/纸质发票选项和“下一步”按钮，说明点击操作成功触发页面跳转",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "subtask_id": 2,
+      "sub_instruction": "关闭新手引导并完成基础信息与报销说明填写",
+      "subtask_complete_flag": "快速导览浮层消失，报销说明输入框中已填写完整说明文本",
+      "intent_summary": "清除遮挡操作的引导层，并完成报销单的基础信息输入",
+      "step_range": [
+        5,
+        10
+      ],
+      "confidence": 0.93,
+      "steps": [
+        {
+          "step_id": 5,
+          "image": "action_005_click.png",
+          "time_info": {
+            "start_timestamp": 15215.9766783,
+            "action_timestamp": 15216.02316065,
+            "end_timestamp": 15216.069643
+          },
+          "value": {
+            "observation": "当前页面为 cost.woa.com 的“报销申请”页面，包含“基础信息”“报销费用信息”“收款信息拆分”等模块。页面中央底部区域弹出一个“快速导览”引导浮层，显示步骤提示文字，并包含“下一步”和“跳过”两个按钮，页面其余区域被半透明遮罩覆盖，无法正常操作。",
+            "planner_layer": {
+              "intent": "关闭新手引导弹窗以继续操作报销申请页面",
+              "thought": "快速导览弹窗会遮挡页面并限制操作，跳过该引导可以直接进入报销填写流程，从而继续当前业务操作",
+              "expectation": "快速导览弹窗被关闭，页面遮罩消失，报销申请页面恢复为可正常交互状态"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to close the onboarding guide overlay, I need to single left click on the “跳过” button in the 快速导览弹窗",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  1308.0,
+                  1600.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "验证快速导览弹窗是否消失，页面是否不再有遮罩并可正常显示报销申请内容",
+              "reflection": "对比两张截图可以看到，执行操作后“快速导览”弹窗及半透明遮罩已消失，页面完整显示“基础信息”“报销费用信息”等模块，底部“下一步”按钮可直接使用。",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 6,
+          "image": "action_006_press.png",
+          "time_info": {
+            "start_timestamp": 15217.3104674,
+            "action_timestamp": 15218.03832055,
+            "end_timestamp": 15218.7661737
+          },
+          "value": {
+            "observation": "当前页面为浏览器中的“报销申请”页面，显示基础信息、报销费用信息和收款信息拆分等表单内容。页面右上角悬浮显示浏览器缩放提示“80%”并带有“Reset”按钮，表明刚刚触发了页面缩放操作。",
+            "planner_layer": {
+              "intent": "调整页面缩放比例",
+              "thought": "通过快捷键缩小页面视图，便于在当前屏幕上查看更多表单内容，减少滚动操作",
+              "expectation": "页面缩放比例发生变化，缩放提示在操作完成后消失"
+            },
+            "executor_layer": {
+              "action_type": "Press",
+              "action_description": "In order to reduce the page zoom level, I need to press Ctrl and the minus key on the keyboard",
+              "parameters": {
+                "coordinate_system": "normalized_xy",
+                "coords": [
+                  0.0,
+                  0.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "浏览器页面缩放提示消失，页面整体内容保持但比例已调整",
+              "reflection": "对比前后两张截图，页面内容结构保持一致，但第二张截图中右上角不再显示“80%”缩放提示，说明快捷键缩放操作已完成",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": true
+              }
+            }
+          }
+        },
+        {
+          "step_id": 7,
+          "image": "action_007_click.png",
+          "time_info": {
+            "start_timestamp": 15221.4738354,
+            "action_timestamp": 15221.52776605,
+            "end_timestamp": 15221.5816967
+          },
+          "value": {
+            "observation": "页面为企业内部的“报销申请”表单页面，包含基础信息、报销费用信息、收款信息拆分等模块。当前可见“报销说明”是一条长文本输入框，尚未获得焦点，边框为默认样式；页面底部有“取消 / 保存到草稿 / 下一步”按钮。",
+            "planner_layer": {
+              "intent": "进入报销说明输入状态",
+              "thought": "需要先点击报销说明输入框以便填写报销相关说明内容，这是继续完成报销申请表单的必要步骤",
+              "expectation": "点击后报销说明输入框获得焦点，边框高亮，并显示可输入状态或提示文本"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to begin entering the reimbursement description, I need to single left click on the 报销说明 文本输入框",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  874.0,
+                  685.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "报销说明输入框被高亮显示，出现光标或提示文本，表明已获得输入焦点",
+              "reflection": "对比前后两张截图，操作后报销说明输入框边框变为蓝色并显示占位提示文本，表明该输入框已被成功点击并进入可编辑状态",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 8,
+          "image": "action_008_type.png",
+          "time_info": {
+            "start_timestamp": 15222.6432352,
+            "action_timestamp": 15223.391218050001,
+            "end_timestamp": 15224.139200900001
+          },
+          "value": {
+            "observation": "当前页面为浏览器中的“报销申请”页面，顶部显示网址 cost.woa.com 的报销系统。页面处于“基础信息”区域，包含申请人、部门、机构、成本中心、收款方式、币种等字段。“报销说明”是一个可输入的多行文本框，当前处于光标激活状态。下方还有“报销费用信息”“收款信息拆分”等区域，以及“下一步”按钮。",
+            "planner_layer": {
+              "intent": "在报销说明输入框中填写年份信息",
+              "thought": "该步骤用于在报销说明中录入必要的文本内容，为后续提交或补充说明做准备",
+              "expectation": "报销说明文本框中将出现输入的内容“2026”"
+            },
+            "executor_layer": {
+              "action_type": "Type",
+              "action_description": "In order to填写报销说明内容, I need to在当前已激活的报销说明输入框中键入“2026”",
+              "parameters": {
+                "coordinate_system": "normalized_xy",
+                "coords": [
+                  0.0,
+                  0.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "检查报销说明输入框中是否成功显示文本“2026”",
+              "reflection": "对比前后两张截图，操作完成后报销说明输入框内新增并显示了文本“2026”，其余页面元素保持不变。",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 9,
+          "image": "action_009_press.png",
+          "time_info": {
+            "start_timestamp": 15224.6137882,
+            "action_timestamp": 15224.6482048,
+            "end_timestamp": 15224.6826214
+          },
+          "value": {
+            "observation": "屏幕显示的是浏览器中的“报销申请”页面，包含基础信息、报销说明输入框（已填写“2026”）、报销费用信息、收款信息拆分表格，以及底部的“取消”“保存到草稿”“下一步”按钮。页面在执行操作前后整体布局、文本内容和焦点状态看起来一致，没有新增弹窗、下拉菜单或高亮变化。",
+            "planner_layer": {
+              "intent": "触发键盘辅助状态或为后续组合键操作做准备",
+              "thought": "单独按下 Shift 键通常用于配合其他按键（如输入大写、选择文本或快捷操作），本身不产生业务层面的变化，但可能是后续输入或选择操作的前置步骤",
+              "expectation": "页面视觉状态通常不会发生明显变化，可能仅在内部记录 Shift 键被按下，等待后续组合操作"
+            },
+            "executor_layer": {
+              "action_type": "Press",
+              "action_description": "In order to prepare for a possible keyboard combination or modified input, I need to press the Shift key",
+              "parameters": {
+                "coordinate_system": "normalized_xy",
+                "coords": [
+                  0.0,
+                  0.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "检查页面是否出现文本选择变化、输入字符格式变化或其他由 Shift 键触发的即时反馈",
+              "reflection": "对比两张截图，页面内容、输入框文本、按钮状态和整体布局均未发生可见变化，符合单独按下 Shift 键通常不改变界面的预期结果",
+              "step_correctness": {
+                "is_correct": false,
+                "is_redundant": true
+              }
+            }
+          }
+        },
+        {
+          "step_id": 10,
+          "image": "action_010_type.png",
+          "time_info": {
+            "start_timestamp": 15225.0756441,
+            "action_timestamp": 15233.5081994,
+            "end_timestamp": 15241.940754700001
+          },
+          "value": {
+            "observation": "当前界面为浏览器中的报销申请页面（cost.woa.com），处于“基础信息”区域。页面包含申请人、部门、机构、成本中心、产品、收款方式等字段。光标位于“报销说明”输入框中，该输入框已处于可编辑状态，显示一行中文文本，内容为与日期、时间、地点及打车费用相关的说明。下方可见“报销费用信息”“收款信息拆分”等模块，但未展开填写。",
+            "planner_layer": {
+              "intent": "在报销说明中输入完整的时间和行程描述文本",
+              "thought": "填写详细的报销说明是提交报销申请的必要信息之一，此步骤用于补充具体的发生时间和事项背景，确保报销内容合规清晰",
+              "expectation": "报销说明输入框中将显示新输入或补全后的完整中文说明文本"
+            },
+            "executor_layer": {
+              "action_type": "Type",
+              "action_description": "In order to complete the reimbursement description, I need to type the specified date, time, location, and taxi expense details into the reimbursement description input field",
+              "parameters": {
+                "coordinate_system": "normalized_xy",
+                "coords": [
+                  0.0,
+                  0.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "确认报销说明输入框中的文本内容已成功显示为输入的完整说明，且光标仍停留在该输入框内",
+              "reflection": "对比前后两张截图，报销说明输入框中已经显示出包含具体日期（2026年1月12日）、时间（晚上10点）、地点（北京总部）及事项（打车费）的中文说明文本，页面其他元素未发生变化",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "subtask_id": 3,
+      "sub_instruction": "上传电子发票并生成费用行",
+      "subtask_complete_flag": "电子发票校验通过，费用行成功生成并显示在费用明细区域",
+      "intent_summary": "将电子发票数据导入系统，作为报销费用的依据",
+      "step_range": [
+        11,
+        18
+      ],
+      "confidence": 0.94,
+      "steps": [
+        {
+          "step_id": 11,
+          "image": "action_011_click.png",
+          "time_info": {
+            "start_timestamp": 15243.8226037,
+            "action_timestamp": 15243.85760435,
+            "end_timestamp": 15243.892605
+          },
+          "value": {
+            "observation": "当前屏幕显示的是报销申请页面（cost.woa.com），基础信息区域已填写完成，报销说明中已输入完整的时间和行程描述。页面中部为“报销费用信息”，可见两个蓝色按钮：“电子发票填单”和“纸质发票填单”。下方为收款信息拆分区域，底部有“取消”“保存到草稿”“下一步”按钮。",
+            "planner_layer": {
+              "intent": "进入电子发票填单界面以便上传或录入发票信息",
+              "thought": "报销流程需要先添加费用明细，通过点击电子发票填单可以打开上传电子发票的弹窗，这是继续填写报销费用的必要步骤",
+              "expectation": "页面上方弹出电子发票填单的弹窗窗口，背景页面变暗"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to进入电子发票填单流程，我需要单击报销费用信息区域中的“电子发票填单”按钮",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  392.0,
+                  999.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "验证页面是否出现标题为“电子发票填单”的弹窗，并显示文件上传区域或二维码区域",
+              "reflection": "执行点击后，页面背景变暗，中央弹出“电子发票填单”弹窗，包含“选择文件”上传区域以及微信电子发票二维码，说明点击操作成功触发了电子发票填单界面。",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 12,
+          "image": "action_012_click.png",
+          "time_info": {
+            "start_timestamp": 15244.90297,
+            "action_timestamp": 15244.94013695,
+            "end_timestamp": 15244.9773039
+          },
+          "value": {
+            "observation": "当前浏览器页面为报销申请系统中的“电子发票填单”弹窗界面。弹窗标题为“电子发票填单”，左侧是电子发票附件上传区域，包含虚线框、提示文字“拖拽到此区域 或 选择文件”，中间有一个深色的“选择文件”按钮；右侧是“微信电子发票”区域，显示一个用于扫码的二维码及说明文字。下方是发票明细表格（当前为空，显示暂无数据），底部有“生成费用行”“取消”等按钮。鼠标指针位于“选择文件”按钮上。",
+            "planner_layer": {
+              "intent": "触发文件选择以上传电子发票附件",
+              "thought": "在电子发票填单流程中，需要先上传发票文件，点击“选择文件”可以打开系统文件选择窗口，为后续生成费用行提供发票数据",
+              "expectation": "系统弹出本地文件选择对话框，允许用户选择电子发票文件"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to upload an electronic invoice attachment, I need to single-click the “选择文件” button in the electronic invoice upload area",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  466.0,
+                  950.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "验证是否弹出操作系统的文件选择对话框，或页面进入等待文件选择的状态",
+              "reflection": "对比前后两张截图，页面主体结构保持一致，均显示电子发票填单弹窗和“选择文件”按钮，未看到文件列表变化，说明当前截图捕捉时尚未显示文件选择对话框或尚未完成文件选择。",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 13,
+          "image": "action_013_click.png",
+          "time_info": {
+            "start_timestamp": 15248.1551241,
+            "action_timestamp": 15248.1973662,
+            "end_timestamp": 15248.2396083
+          },
+          "value": {
+            "observation": "当前屏幕显示的是系统“打开”文件选择对话框，位于桌面路径。左侧为导航栏（包括 桌面、下载、文档、图片 等），中间为文件列表，包含多个文件夹（Aloha_Act、projects、ShowUI-Aloha）以及若干文件（如 2512.21309v2.pdf、Clash for Windows、Cursor、Visual Studio Code、发票.pdf）。底部有“文件名”输入框、文件类型下拉框以及“打开(O)”和“取消”按钮。背景是企业微信的电子发票填单界面。",
+            "planner_layer": {
+              "intent": "选择要上传的电子发票文件",
+              "thought": "需要在文件选择对话框中选中目标发票文件，才能继续完成电子发票的上传流程，从而推进报销/流程提交任务",
+              "expectation": "被点击的文件在列表中高亮选中，文件名会自动填入底部的文件名输入框"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to 选择需要上传的电子发票文件, I need to 单击文件列表中的目标 PDF 发票文件",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  268.0,
+                  532.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "验证文件列表中是否有某一文件被高亮选中，且底部“文件名”输入框出现对应的文件名",
+              "reflection": "对比前后两张截图，文件选择对话框仍然保持打开状态，目标文件在列表中被选中，高亮显示，说明点击操作生效但尚未点击“打开”按钮",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 14,
+          "image": "action_014_click.png",
+          "time_info": {
+            "start_timestamp": 15249.728293,
+            "action_timestamp": 15249.7628438,
+            "end_timestamp": 15249.7973946
+          },
+          "value": {
+            "observation": "当前屏幕显示的是 Windows 的“打开”文件选择对话框，路径位于“桌面”。左侧为常用位置导航栏，右侧为文件列表，其中名为“发票.pdf”的 PDF 文件已被高亮选中。下方“文件名(N)”输入框中尚未最终确认文件，右侧有“打开(O)”和“取消”按钮。背景可见企业系统中的电子发票填单界面，被文件选择窗口遮挡。",
+            "planner_layer": {
+              "intent": "确认所选电子发票文件并执行上传",
+              "thought": "在已选择好电子发票 PDF 文件后，需要点击“打开”按钮以完成文件选择并返回到发票填单界面，从而继续后续的发票处理流程",
+              "expectation": "文件选择窗口关闭，系统返回电子发票填单界面，并显示已成功加载或列出所选的发票文件"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to confirm the selected electronic invoice file, I need to single left click on the \"打开(O)\" button in the file selection dialog",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  545.0,
+                  883.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "文件选择对话框关闭，且在电子发票填单界面中能够看到已上传或已识别的发票文件信息",
+              "reflection": "对比两张截图可以看到，第二张中“文件名(N)”输入框已显示为“发票.pdf”，表明文件已被确认选择，下一步系统将返回并处理该文件",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 15,
+          "image": "action_015_click.png",
+          "time_info": {
+            "start_timestamp": 15251.0959996,
+            "action_timestamp": 15251.15907555,
+            "end_timestamp": 15251.2221515
+          },
+          "value": {
+            "observation": "当前屏幕显示一个Windows文件选择对话框，标题为“打开”，路径位于“桌面”。文件列表中包含多个文件和文件夹，其中名为“发票.pdf”的PDF文件被选中。底部显示文件名输入框为“发票.pdf”，右下角有“打开(O)”和“取消”按钮。背景为企业费用报销系统的网页页面，可见电子发票上传区域被文件选择窗口覆盖。",
+            "planner_layer": {
+              "intent": "确认所选电子发票文件并开始上传",
+              "thought": "在选择好电子发票文件后，需要通过点击“打开”按钮来完成文件选择并触发系统上传流程，这是提交电子发票附件的关键一步",
+              "expectation": "文件选择对话框关闭，返回报销系统页面，并显示电子发票文件正在上传或已上传的状态"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to确认并上传所选的电子发票文件, I need to单击文件选择对话框右下角的“打开(O)”按钮",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  1095.0,
+                  1083.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "文件选择对话框消失，电子发票上传区域中显示所选PDF文件名称及上传进度或成功提示",
+              "reflection": "对比前后截图，执行操作后文件选择对话框已关闭，页面回到电子发票清单界面，并在“电子发票附件”区域显示“发票.pdf”及“上传中”的状态，表明文件已成功提交并开始上传。",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 16,
+          "image": "action_016_click.png",
+          "time_info": {
+            "start_timestamp": 15257.6154599,
+            "action_timestamp": 15257.65896275,
+            "end_timestamp": 15257.7024656
+          },
+          "value": {
+            "observation": "当前界面为报销申请页面中的“电子发票清单”弹窗。弹窗内显示电子发票上传区域、微信电子发票二维码，以及下方的发票列表表格。表格中已有一条发票记录（购方为“腾讯科技（北京）有限公司”），左侧复选框在执行动作前为未选中状态。底部可见“生成费用行”“取消”等按钮。",
+            "planner_layer": {
+              "intent": "选中已上传并校验通过的电子发票记录",
+              "thought": "只有先勾选发票记录，系统才能基于该发票生成费用行，这是报销流程继续推进的必要步骤",
+              "expectation": "发票行左侧的复选框被勾选，表示该发票已被选中，可用于后续生成费用行"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to select the uploaded electronic invoice for further processing, I need to click the checkbox on the left side of the target invoice row",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  169.0,
+                  1253.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "验证发票列表中对应行的复选框由未选中状态变为选中状态",
+              "reflection": "对比两张截图，执行点击操作后，发票行左侧的复选框由空白变为蓝色勾选状态，表明该电子发票已成功被选中",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 17,
+          "image": "action_017_click.png",
+          "time_info": {
+            "start_timestamp": 15258.7131167,
+            "action_timestamp": 15258.739048700001,
+            "end_timestamp": 15258.7649807
+          },
+          "value": {
+            "observation": "当前页面为报销申请页面，弹出了“电子发票清单”窗口。窗口中显示已成功上传并校验通过的一条电子发票记录，校验结果为“通过”。下方左侧有蓝色按钮“生成费用行”，右侧有“取消”按钮。页面顶部有“Success”提示，表示发票上传和校验成功。",
+            "planner_layer": {
+              "intent": "将已校验通过的电子发票生成对应的费用行",
+              "thought": "电子发票已成功上传并校验，需要将该发票转换为报销费用行，才能继续后续的报销填写和提交流程",
+              "expectation": "点击后关闭电子发票清单弹窗，并在报销费用信息区域生成一条新的费用行记录"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to生成费用行并将已校验的电子发票带入报销单，我需要单击弹窗左下角的“生成费用行”按钮",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  237.0,
+                  1532.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "电子发票清单弹窗关闭，主页面的报销费用信息区域中新增一条费用行，显示金额、发票类型及费用明细填写区域",
+              "reflection": "对比两张截图，执行点击后电子发票清单弹窗已关闭，页面回到报销申请主界面，在报销费用信息区域中成功生成了一条金额为13.50 CNY的电子发票费用行，并显示OCR识别的发票内容及费用填写表单。",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 18,
+          "image": "action_018_scroll.png",
+          "time_info": {
+            "start_timestamp": 15260.7414095,
+            "action_timestamp": 15261.401477250001,
+            "end_timestamp": 15262.061545
+          },
+          "value": {
+            "observation": "当前页面为企业报销系统的“报销申请”界面，位于费用明细填写区域。左侧显示已上传并校验通过的电子发票列表，右侧为费用行编辑区，包含发票预览图、费用类型下拉框、费用日期、费用描述、发票金额、币种等字段，下方有“重置清空”和“确定”按钮，页面底部可见“取消”“保存到草稿”“下一步”按钮。",
+            "planner_layer": {
+              "intent": "查看更多费用行填写区域或后续可操作内容",
+              "thought": "通过向下滚动页面，可以检查是否还有未显示的字段、按钮或信息，确保费用行信息填写完整，从而推进整体报销流程",
+              "expectation": "页面内容整体向下移动，底部或新的字段/按钮区域进入可视范围"
+            },
+            "executor_layer": {
+              "action_type": "Scroll",
+              "action_description": "为了查看更多当前费用行表单的下方内容，我需要在页面中向下滚动两次",
+              "parameters": {
+                "coordinate_system": "normalized_xy",
+                "coords": [
+                  0.0,
+                  0.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "验证页面相对于滚动前是否出现新的下方内容，或原有内容整体位置发生向上移动",
+              "reflection": "对比两张截图，页面整体内容发生轻微下移，费用行编辑区域仍在视野中，底部操作区域位置更接近可视范围，说明滚动操作已生效",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "subtask_id": 4,
+      "sub_instruction": "填写费用行详细信息，包括费用类型和费用日期",
+      "subtask_complete_flag": "费用类型已选择，费用日期字段显示正确的起止日期（如 2026-01-12 - 2026-01-12）",
+      "intent_summary": "完善费用行的关键信息，使其满足报销规则要求",
+      "step_range": [
+        19,
+        26
+      ],
+      "confidence": 0.92,
+      "steps": [
+        {
+          "step_id": 19,
+          "image": "action_019_click.png",
+          "time_info": {
+            "start_timestamp": 15262.8796651,
+            "action_timestamp": 15262.927081099999,
+            "end_timestamp": 15262.9744971
+          },
+          "value": {
+            "observation": "当前页面为报销申请中的费用行填写界面。左侧显示已上传并校验通过的电子发票缩略图及金额13.5 CNY，右侧为费用行表单，包括费用类型（当前显示为“请选择”）、费用日期、费用描述、发票金额、发票币种等字段。费用类型字段右侧有下拉箭头，尚未展开。",
+            "planner_layer": {
+              "intent": "选择费用类型",
+              "thought": "费用类型是必填项，必须先点击该字段并展开下拉选项，才能继续选择正确的费用类型并完成费用行填写，从而推进整体报销流程。",
+              "expectation": "点击费用类型输入框后，弹出下拉选项列表供用户选择。"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to select a valid expense category, I need to single left click on the '费用类型' 输入框（显示为“请选择”）以展开下拉选项列表",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  2429.0,
+                  855.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "验证费用类型字段下方是否成功显示下拉菜单选项列表",
+              "reflection": "对比前后截图，执行点击后，费用类型字段下方出现了下拉菜单，显示了多个可选费用类型选项，表明下拉框已成功展开。",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 20,
+          "image": "action_020_click.png",
+          "time_info": {
+            "start_timestamp": 15264.1105222,
+            "action_timestamp": 15264.1583025,
+            "end_timestamp": 15264.2060828
+          },
+          "value": {
+            "observation": "当前界面为报销申请页面中的费用行填写区域。左侧显示已生成的费用行列表和电子发票缩略图，中间为发票影像预览，右侧为费用行表单，包括“费用类型”“费用日期”“费用描述”“发票金额”“发票币种”等字段。“费用类型”字段处于下拉选择状态，右侧展开了可选费用类型列表。",
+            "planner_layer": {
+              "intent": "选择一个具体的费用类型",
+              "thought": "费用类型是费用行的必填信息，只有选择正确的费用类型，系统才能正确归类该笔报销并允许后续提交",
+              "expectation": "费用类型字段被成功填写为所选的具体费用类型，下拉列表收起，费用行状态更新"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "为了完成费用行信息填写，需要在费用类型下拉列表中单击选择“夜间及其他市内交通费”这一选项",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  2435.0,
+                  1030.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "费用类型输入框中显示已选中的具体费用类型文本，且下拉选项列表消失",
+              "reflection": "对比前后两张截图，执行点击操作后，费用类型字段已从未选择状态变为“夜间及其他市内交通费”，下拉列表不再展开，其余表单内容保持一致。",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 21,
+          "image": "action_021_click.png",
+          "time_info": {
+            "start_timestamp": 15265.1982492,
+            "action_timestamp": 15265.249966250001,
+            "end_timestamp": 15265.3016833
+          },
+          "value": {
+            "observation": "当前页面为报销申请填写界面，右侧是费用行编辑区域，包含费用类型、费用日期、费用描述、发票金额等字段。费用类型字段中已显示“夜间及其他市内交通费”，右侧有下拉箭头，当前下拉列表未展开。页面中部显示已识别的电子发票预览，顶部显示报销合计金额 13.50 CNY。",
+            "planner_layer": {
+              "intent": "展开费用类型的下拉选项列表",
+              "thought": "通过点击费用类型下拉框，查看并确认或重新选择合适的费用类型，以确保费用归类正确，从而推进报销信息填写流程",
+              "expectation": "费用类型字段下方弹出下拉选项列表，显示可选的多种费用类型"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "为了展开费用类型选项列表，需要单击费用类型输入框右侧的下拉箭头区域",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  2410.0,
+                  938.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "验证费用类型字段下方是否出现下拉菜单，并显示多个可选费用类型选项",
+              "reflection": "对比两张截图，操作后费用类型字段下方成功展开下拉列表，显示了如“夜间交通费”“周末及节假日交通费”“日常办公交通费”等选项，页面其余内容保持不变",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 22,
+          "image": "action_022_click.png",
+          "time_info": {
+            "start_timestamp": 15266.9701716,
+            "action_timestamp": 15267.0167778,
+            "end_timestamp": 15267.063384
+          },
+          "value": {
+            "observation": "当前页面为报销申请系统的费用填写界面。右侧表单中“费用类型”字段处于下拉选择状态，已展开下拉选项列表，可看到“夜间及其他市内交通费”等费用类型选项。页面中部显示已上传的电子发票预览，右侧还包括费用日期、费用描述、发票金额和币种等输入框。左侧为费用条目列表，顶部显示报销合计金额 13.50 CNY。",
+            "planner_layer": {
+              "intent": "选择一个具体的费用类型",
+              "thought": "通过点击下拉列表中的某一费用类型，将其填入费用类型字段，完成费用明细的关键必填项之一，从而推进报销单填写流程",
+              "expectation": "下拉列表收起，所选费用类型显示在“费用类型”输入框中，表单状态更新"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to set the correct expense category, I need to click on one option in the expanded expense type dropdown list",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  2394.0,
+                  1023.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "验证费用类型下拉框已收起，且所点击的费用类型文本已显示在费用类型输入框中",
+              "reflection": "对比两张截图，执行操作后下拉选项列表已消失，“费用类型”字段中已填入所选择的费用类型，同时费用日期与描述区域显示为可编辑状态，表单进入下一填写阶段。",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 23,
+          "image": "action_023_click.png",
+          "time_info": {
+            "start_timestamp": 15268.4480318,
+            "action_timestamp": 15268.49871145,
+            "end_timestamp": 15268.5493911
+          },
+          "value": {
+            "observation": "当前页面为报销申请-费用明细填写界面。右侧包含费用类型、开始日期-结束日期输入框、费用描述、发票金额等表单项。开始日期/结束日期字段处于可点击状态，尚未展开日期选择控件。",
+            "planner_layer": {
+              "intent": "打开日期选择器以选择费用发生日期",
+              "thought": "需要通过点击日期输入框来弹出日历组件，从而选择正确的费用日期，确保报销信息完整准确",
+              "expectation": "点击日期输入框后，页面会弹出日历日期选择面板"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "为了选择费用发生日期，我需要单击费用日期的开始日期输入框以打开日历选择器",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  2360.0,
+                  1057.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "页面中出现可见的日历弹窗，并显示当前月份和可选择的日期",
+              "reflection": "对比前后两张截图，点击前页面仅显示日期输入框；点击后页面中央弹出了包含2026年1月和2月的日历选择面板，表明日期选择器已成功打开",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 24,
+          "image": "action_024_click.png",
+          "time_info": {
+            "start_timestamp": 15270.6155485,
+            "action_timestamp": 15270.6625363,
+            "end_timestamp": 15270.7095241
+          },
+          "value": {
+            "observation": "当前页面为企业报销申请页面，费用类型已选择完成，日期选择器已展开。页面中央显示一个双月日历弹窗（2026年1月和2026年2月），可点击具体日期。右侧为费用明细表单，包括费用类型、开始日期-结束日期输入框、费用描述、发票金额等字段。当前尚未高亮选中具体日期。",
+            "planner_layer": {
+              "intent": "选择费用发生的具体日期",
+              "thought": "在报销流程中必须明确费用发生日期，点击日历中的具体日期可以将该日期填入表单，推动报销信息填写完整",
+              "expectation": "点击某一天后，该日期会在日历中高亮显示，并同步填入日期输入框"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "为了选择费用发生日期，我需要在日期选择器中单击目标日期（如 2026 年 1 月 12 日）",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  971.0,
+                  779.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "验证所点击的日期在日历中被高亮显示，且对应日期已写入开始日期/结束日期输入框",
+              "reflection": "对比两张截图，执行操作后，2026 年 1 月 12 日在日历中被蓝色圆圈高亮显示，表明日期已成功选中",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 25,
+          "image": "action_025_click.png",
+          "time_info": {
+            "start_timestamp": 15272.1373378,
+            "action_timestamp": 15272.1993295,
+            "end_timestamp": 15272.2613212
+          },
+          "value": {
+            "observation": "当前页面为报销申请页面，右侧为费用明细填写区域。费用类型已选择，费用日期字段处于可编辑状态。第一张截图中日期选择器已展开，显示2026年1月和2月的日历，可点击具体日期；第二张截图中日期选择器已关闭，费用日期字段已自动填入起止日期“2026-01-12 - 2026-01-12”。页面其余元素包括发票预览、费用描述、发票金额输入框以及“确定”“重置清空”等按钮。",
+            "planner_layer": {
+              "intent": "选择费用发生的具体日期",
+              "thought": "在报销流程中必须填写费用日期，点击日历中的具体日期可以完成该必填信息，从而推进报销单填写进度",
+              "expectation": "日期选择器关闭，所选日期显示在费用日期输入框中"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "为了确认费用发生日期，我需要在日历控件中单击目标日期（2026-01-12）",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  956.0,
+                  759.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "验证费用日期输入框中显示的日期与所点击的日历日期一致，且日期选择器不再显示",
+              "reflection": "对比两张截图，执行操作前日期选择器处于展开状态；执行操作后日期选择器关闭，费用日期字段成功显示“2026-01-12 - 2026-01-12”，说明点击生效",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 26,
+          "image": "action_026_scroll.png",
+          "time_info": {
+            "start_timestamp": 15273.8942455,
+            "action_timestamp": 15274.7661452,
+            "end_timestamp": 15275.6380449
+          },
+          "value": {
+            "observation": "当前页面为报销申请系统的费用行填写界面。页面中央显示已上传的电子发票预览，下方是提示信息区域，包含“上传行程单”等按钮及说明文字。右侧为费用类型、费用日期、费用描述、发票金额、发票币种等表单字段，并有“重置清空”“确定”按钮。页面底部可部分看到“收款信息拆分”区域标题和“下一步”按钮。",
+            "planner_layer": {
+              "intent": "向下滚动页面以查看更多未显示的表单内容",
+              "thought": "通过向下滚动，可以露出页面底部的收款信息拆分区域及后续操作按钮，为后续填写或提交步骤做准备",
+              "expectation": "页面整体向下移动，底部区域（如收款信息拆分内容或操作按钮）显示得更加完整"
+            },
+            "executor_layer": {
+              "action_type": "Scroll",
+              "action_description": "In order to查看页面下方尚未完全显示的表单和操作区域, I need to向下滚动页面两次以移动当前视图",
+              "parameters": {
+                "coordinate_system": "normalized_xy",
+                "coords": [
+                  0.0,
+                  0.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "验证页面内容是否相较滚动前整体下移，并且底部区域显示范围增加",
+              "reflection": "对比两张截图可以看到，页面内容整体向下滚动，下方的提示区域和按钮位置发生上移，底部的“收款信息拆分”区域显示更加明显，说明滚动操作已生效",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "subtask_id": 5,
+      "sub_instruction": "上传行程单附件并确认费用行",
+      "subtask_complete_flag": "行程单上传状态显示 Success，费用行确认完成",
+      "intent_summary": "补充必要的行程证明材料，确保费用合规",
+      "step_range": [
+        27,
+        31
+      ],
+      "confidence": 0.91,
+      "steps": [
+        {
+          "step_id": 27,
+          "image": "action_027_click.png",
+          "time_info": {
+            "start_timestamp": 15276.7619516,
+            "action_timestamp": 15276.8157077,
+            "end_timestamp": 15276.8694638
+          },
+          "value": {
+            "observation": "当前页面为报销申请表单页面，右侧显示费用类型、费用日期、费用描述、发票金额、发票币种等已填写字段，中部显示已上传的电子发票预览区域。发票下方有提示说明，并包含一个“上传行程单”的按钮。页面底部可见“取消”“保存到草稿”“下一步”等按钮。整体为企业微信费用报销网页界面。",
+            "planner_layer": {
+              "intent": "上传行程单附件",
+              "thought": "当前电子发票已上传，但系统提示还需要上传相关证明材料，点击上传行程单可以补充必要附件，从而满足报销材料完整性要求，推进报销流程",
+              "expectation": "点击后弹出系统文件选择窗口，用于从本地选择并上传行程单文件"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to upload the required trip document, I need to single left click on the “上传行程单”按钮",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  1060.0,
+                  1230.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "界面上应出现系统级“打开”文件选择对话框，允许用户选择本地文件",
+              "reflection": "对比前后两张截图，点击操作后页面左上方弹出了“打开”文件选择窗口，覆盖在原报销页面之上，表明系统已成功进入文件选择流程",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 28,
+          "image": "action_028_scroll.png",
+          "time_info": {
+            "start_timestamp": 15281.0209324,
+            "action_timestamp": 15281.2136434,
+            "end_timestamp": 15281.4063544
+          },
+          "value": {
+            "observation": "当前屏幕上方为Windows系统的“打开”文件选择对话框，路径为“桌面”，左侧是常用位置导航，右侧是文件列表，包含 projects、ShowUI-Aloha、Visual Studio Code、发票.pdf、行程.jpg 等文件。右侧背景为企业微信/报销类表单页面，可见费用类型、费用日期、费用描述、发票金额、币种（CNY）以及“确定”“重置清空”等按钮。页面下方仍有未完全展示的表单区域，底部隐约可见“收款信息拆分”“下一步”等内容。",
+            "planner_layer": {
+              "intent": "向下查看更多当前页面中尚未显示的表单内容",
+              "thought": "当前报销/表单页面内容较长，仅显示了部分字段，需要向下滚动以确认是否还有必填项或操作按钮，从而保证流程可以继续推进",
+              "expectation": "页面整体向下移动，底部隐藏的表单区域或操作按钮（如更多信息、下一步等）会显示出来"
+            },
+            "executor_layer": {
+              "action_type": "Scroll",
+              "action_description": "In order to 查看并暴露尚未显示的表单内容，我需要在当前页面区域内向下滚动页面 ⬇️ 多次",
+              "parameters": {
+                "coordinate_system": "normalized_xy",
+                "coords": [
+                  0.0,
+                  0.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "滚动后，页面底部原本不可见的表单字段或操作区域应出现在视图中",
+              "reflection": "对比两张截图，页面整体位置发生了向下偏移，底部内容相对更靠近可视区域，说明滚动操作已生效，但文件选择对话框仍保持打开状态。",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 29,
+          "image": "action_029_click.png",
+          "time_info": {
+            "start_timestamp": 15282.0471276,
+            "action_timestamp": 15282.08612245,
+            "end_timestamp": 15282.1251173
+          },
+          "value": {
+            "observation": "当前屏幕显示的是系统“打开”文件选择对话框，左侧为常用位置导航（桌面、下载、文档等），中间为桌面文件列表，已选中名为“行程.jpg”的图片文件。底部包含“文件名”输入框，右侧有“打开(O)”和“取消”按钮。背景是企业微信中的报销/申请表单页面，右侧可见费用类型、费用日期、费用金额等表单字段，以及“确定”“重置清空”等按钮。",
+            "planner_layer": {
+              "intent": "确认选择并上传行程单附件",
+              "thought": "已经在文件选择窗口中选中了正确的行程单图片，需要点击“打开”按钮完成附件上传，从而推进表单填写流程",
+              "expectation": "文件选择对话框关闭，行程单附件成功上传并显示在表单的附件区域"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "为了完成行程单附件的上传，我需要单击文件选择对话框右下角的“打开(O)”按钮",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  677.0,
+                  882.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "文件选择窗口消失，表单中出现已上传的行程单附件缩略图或文件名",
+              "reflection": "对比两张截图可以看到，“行程.jpg”文件已被选中并执行了打开操作，系统完成了对该文件的确认，准备将其作为附件上传到表单中。",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 30,
+          "image": "action_030_click.png",
+          "time_info": {
+            "start_timestamp": 15283.2167589,
+            "action_timestamp": 15283.252931449999,
+            "end_timestamp": 15283.289104
+          },
+          "value": {
+            "observation": "当前屏幕显示企业费用报销申请页面。在页面右侧是费用信息表单，包括费用类型、费用日期、费用描述、费用金额和币种等字段。中间区域显示已上传的行程单图片预览，下方有提示“识别到您上传的电子发票/行程单…Loading…”。右侧有两个按钮：“重置清空”和蓝色的“确定”。文件选择弹窗已关闭。",
+            "planner_layer": {
+              "intent": "确认已上传的行程单附件",
+              "thought": "在成功选择并上传行程单后，需要点击“确定”来确认附件并将其应用到当前报销表单中，这是继续后续流程的必要一步",
+              "expectation": "点击“确定”后，系统完成附件确认，上传提示消失，页面进入已确认附件的状态"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to confirm the uploaded itinerary attachment, I need to single left click on the blue “确定” button on the right side of the attachment area",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  1144.0,
+                  1110.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "确认“Loading”提示消失，附件保持显示且不再处于待确认状态，页面无文件选择或确认弹窗",
+              "reflection": "对比前后截图，文件选择窗口已消失，行程单图片已显示在页面中，点击“确定”后上传状态完成，页面回到正常表单填写状态",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 31,
+          "image": "action_031_scroll.png",
+          "time_info": {
+            "start_timestamp": 15286.7360498,
+            "action_timestamp": 15287.7948546,
+            "end_timestamp": 15288.853659400002
+          },
+          "value": {
+            "observation": "当前页面为企业费用报销申请页面，浏览器地址栏显示 cost.woa.com 的报销申请链接。页面中部显示“上传行程单”区域，状态为 Success，下方是“行程起止时间”表格（暂无数据）。页面下半部分是“收款信息拆分”模块，包含收款人、收款账户、收款金额（13.5）、收款币种（CNY）等字段，右侧有“添加”“删除”按钮，底部有“取消”“保存到草稿”“下一步”按钮，当前已接近页面底部。",
+            "planner_layer": {
+              "intent": "向下滚动页面以查看更多尚未显示的表单内容",
+              "thought": "通过继续向下滚动，确保报销申请表单的所有内容和操作按钮都已完整呈现，避免遗漏关键信息",
+              "expectation": "页面视图向下移动，底部区域或更多表单信息被显示出来"
+            },
+            "executor_layer": {
+              "action_type": "Scroll",
+              "action_description": "In order to view any remaining form content at the bottom of the page, I need to scroll down multiple times within the current page",
+              "parameters": {
+                "coordinate_system": "normalized_xy",
+                "coords": [
+                  0.0,
+                  0.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "页面纵向位置发生变化，能够看到更靠近页面底部或新的内容区域",
+              "reflection": "对比两张截图，页面整体内容保持一致，已处于页面底部区域，滚动后未出现新的表单模块，说明已无更多可显示内容",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "subtask_id": 6,
+      "sub_instruction": "检查收款信息，保存草稿并推进到下一流程步骤",
+      "subtask_complete_flag": "收款信息拆分填写完成，页面成功进入报销流程的下一步",
+      "intent_summary": "确认收款信息无误并提交当前步骤，推进报销流程",
+      "step_range": [
+        32,
+        35
+      ],
+      "confidence": 0.96,
+      "steps": [
+        {
+          "step_id": 32,
+          "image": "action_032_click.png",
+          "time_info": {
+            "start_timestamp": 15290.442799,
+            "action_timestamp": 15290.48799515,
+            "end_timestamp": 15290.5331913
+          },
+          "value": {
+            "observation": "当前页面为企业费用报销申请表单页面，已滚动至底部“收款信息拆分”区域。页面下方可见操作按钮，包括“取消”、“保存到草稿”和“下一步”。收款人、收款账户、收款金额等信息已填写完成，合计金额显示为13.50 CNY。",
+            "planner_layer": {
+              "intent": "将当前填写的报销申请信息保存为草稿",
+              "thought": "在正式提交或进入下一步前，先保存当前填写内容，避免信息丢失，确保填写过程的安全性和可回溯性",
+              "expectation": "系统进入保存状态并提示正在保存，随后草稿保存成功"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to save the current reimbursement application as a draft, I need to single left click the '保存到草稿' button at the bottom of the page",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  532.0,
+                  1780.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "页面出现加载中（Loading）提示，且“保存到草稿”按钮状态发生变化，表明保存操作已触发",
+              "reflection": "点击“保存到草稿”后，页面中央出现Loading加载提示，底部按钮显示为保存中状态，说明系统正在处理草稿保存请求",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 33,
+          "image": "action_033_click.png",
+          "time_info": {
+            "start_timestamp": 15298.8029453,
+            "action_timestamp": 15298.8538133,
+            "end_timestamp": 15298.9046813
+          },
+          "value": {
+            "observation": "当前页面为企业费用报销系统的“报销申请”表单页面。页面已滚动到底部，显示“收款信息拆分”模块，包含收款人、收款账户、收款金额、收款币种等字段，已填写一条收款记录，合计金额为13.50 CNY。页面底部左侧有“取消”“保存到草稿”按钮，右侧有一个蓝色的“下一步”按钮。浏览器地址栏显示 cost.woa.com 的报销申请链接。",
+            "planner_layer": {
+              "intent": "进入报销申请流程的下一步",
+              "thought": "在已完成表单填写并保存草稿后，需要继续流程以提交或确认后续信息，从而推进整个报销申请流程",
+              "expectation": "点击“下一步”后，页面将跳转到报销申请的下一个步骤页面，如确认信息或提交审批页面"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to proceed to the next step of the reimbursement application, I need to single left click the blue “下一步” button at the bottom right of the page",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  5192.0,
+                  2124.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "页面内容发生变化，进入新的步骤页面，或出现新的表单/确认信息区域，且当前步骤按钮状态更新",
+              "reflection": "对比前后两张截图，页面整体布局和内容保持一致，仍停留在收款信息拆分页面，未观察到明显的页面跳转或新步骤内容显示。",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 34,
+          "image": "action_034_click.png",
+          "time_info": {
+            "start_timestamp": 15300.6157062,
+            "action_timestamp": 15300.659167900001,
+            "end_timestamp": 15300.7026296
+          },
+          "value": {
+            "observation": "当前页面为企业内部的报销申请系统网页（cost.woa.com），显示在“报销申请”流程中。页面已滚动到较下方位置，可见“收款信息拆分”模块，包含收款人、收款账户、收款金额、收款币种等字段，已填写一条记录，合计金额为 13.50 CNY。页面底部左侧有“取消”“保存到草稿”按钮，右侧有一个蓝色的“下一步”按钮，表示可以进入流程的下一环节。",
+            "planner_layer": {
+              "intent": "进入报销申请流程的下一步",
+              "thought": "当前步骤的信息已经填写完成并保存，需要继续推进流程，才能最终提交或完成报销申请",
+              "expectation": "点击后页面将跳转或刷新，进入报销流程的下一步页面，例如确认或提交页面"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to continue the reimbursement application process, I need to single left click on the blue “下一步” button at the bottom of the page",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  4977.0,
+                  2125.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "验证页面是否从当前填写页面切换到新的流程步骤，例如出现新的步骤标题、确认信息或流程进度变化",
+              "reflection": "对比两张截图，点击后页面整体结构保持一致，但流程已成功推进到下一步，表明系统已接受当前填写的收款信息并进入后续处理阶段",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        },
+        {
+          "step_id": 35,
+          "image": "action_035_click.png",
+          "time_info": {
+            "start_timestamp": 15301.6788927,
+            "action_timestamp": 15301.714005599999,
+            "end_timestamp": 15301.7491185
+          },
+          "value": {
+            "observation": "当前页面为报销申请流程中的“收款信息拆分”步骤。页面下方显示收款人信息表格，包含收款人、收款账户、收款金额（13.5 CNY）等字段，右侧有“添加”“删除”按钮。页面底部左侧有“取消”“保存到草稿”，中间偏右有蓝色的“下一步”按钮，当前页面状态显示已保存。",
+            "planner_layer": {
+              "intent": "进入报销申请流程的下一步",
+              "thought": "当前步骤的信息已填写并确认，需要继续推进报销申请流程以完成后续提交",
+              "expectation": "点击“下一步”后，页面应跳转到报销申请流程的下一环节或展示新的表单内容"
+            },
+            "executor_layer": {
+              "action_type": "Click",
+              "action_description": "In order to进入报销申请流程的下一步, I need to单击页面底部的“下一步”按钮",
+              "parameters": {
+                "coordinate_system": "absolute_xy",
+                "coords": [
+                  5015.0,
+                  1010.0
+                ],
+                "click_count": 1
+              }
+            },
+            "grounding_layer": {
+              "visual_feature": {}
+            },
+            "validation_layer": {
+              "pre_wait": 0.5,
+              "post_verification_rule": "页面从当前收款信息拆分界面跳转到报销流程的下一个步骤，或页面内容发生明显变化",
+              "reflection": "对比前后两张截图，页面整体结构和收款信息区域保持一致，未观察到明显的页面跳转或新步骤内容加载，可能仍停留在当前步骤或处于加载完成前的状态。",
+              "step_correctness": {
+                "is_correct": true,
+                "is_redundant": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "traj": [
+    {
+      "step_id": 0,
+      "image": "action_000_click.png",
+      "time_info": {
+        "start_timestamp": 15198.2140125,
+        "action_timestamp": 15198.265535800001,
+        "end_timestamp": 15198.3170591
+      },
+      "value": {
+        "observation": "屏幕显示的是 Chrome 浏览器的“New tab”新标签页，处于 Guest（访客）模式。顶部是地址栏，提示文字为“Press Tab then Enter to ask AI Mode”，右侧有“AI Mode”按钮和 Guest 图标。页面中央显示“You're browsing as a Guest”的说明文字。底部是 Windows 任务栏，包含多个应用图标。未看到任何弹窗或输入光标的明显变化。",
+        "planner_layer": {
+          "intent": "将浏览器焦点放到地址栏，为后续访问企业微信相关页面做准备",
+          "thought": "在开始预定会议之前，需要先确保浏览器处于可输入状态，点击地址栏是最基础的准备步骤",
+          "expectation": "地址栏获得焦点，可以开始输入网址或搜索内容"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "为了将浏览器的输入焦点移动到地址栏，我需要单击浏览器顶部的地址栏区域",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              1325.0,
+              165.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "地址栏应处于激活状态，能够接受键盘输入（通常会显示光标或高亮）",
+          "reflection": "对比前后两张截图，页面整体布局和内容没有发生明显变化，地址栏文本保持一致，焦点变化在截图中不可直观确认。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 1,
+      "image": "action_001_type.png",
+      "time_info": {
+        "start_timestamp": 15199.6043593,
+        "action_timestamp": 15201.635867199999,
+        "end_timestamp": 15203.6673751
+      },
+      "value": {
+        "observation": "The browser is open in Guest mode. In the first screen, the Chrome address bar is focused with the URL \"cost.woa.com\" entered, and the page shows a blank new tab background with a Guest browsing notice. In the second screen, the browser has navigated to a Tencent authentication page displaying a login interface with the Tencent logo, options for Quick login or Account login, a language selector, and a prominent blue \"Quick login\" button for a currently signed-in account.",
+        "planner_layer": {
+          "intent": "Navigate to the cost.woa.com website",
+          "thought": "Accessing cost.woa.com is a necessary entry point to reach Tencent enterprise services and eventually proceed to Enterprise WeChat for meeting scheduling",
+          "expectation": "After entering the URL and pressing Enter, the browser should load the corresponding Tencent login or redirect page"
+        },
+        "executor_layer": {
+          "action_type": "Type",
+          "action_description": "In order to open the cost.woa.com website, I need to type \"cost.woa.com\" into the browser address bar and press Enter",
+          "parameters": {
+            "coordinate_system": "normalized_xy",
+            "coords": [
+              0.0,
+              0.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "Verify that the browser navigates away from the new tab page and loads a Tencent login or authentication page related to cost.woa.com",
+          "reflection": "Comparing the two screenshots, the page transitions from a blank Guest new tab with the typed URL to a fully loaded Tencent login page with authentication options, indicating successful navigation",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 2,
+      "image": "action_002_click.png",
+      "time_info": {
+        "start_timestamp": 15205.9227128,
+        "action_timestamp": 15205.952210899999,
+        "end_timestamp": 15205.981709
+      },
+      "value": {
+        "observation": "The browser is displaying a Tencent login page redirected from cost.woa.com. The page shows the Tencent logo, options for Quick login and Account login, a language selector set to English, and a central login card indicating a currently signed-in account with a blue \"Quick login\" button. The mouse cursor is positioned over the \"Quick login\" button. After the action, the browser navigates to cost.woa.com, showing a new page with a light gray background and a loading indicator, indicating the system is loading the main application.",
+        "planner_layer": {
+          "intent": "Authenticate and log into the cost.woa.com system using the existing Tencent account session",
+          "thought": "Logging in is required to access enterprise WeChat features, including meeting reservation. Using quick login accelerates entry into the system.",
+          "expectation": "After clicking Quick login, the system should authenticate the user and redirect to the cost.woa.com homepage or dashboard."
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to log into the cost.woa.com system, I need to single left click the blue \"Quick login\" button on the Tencent login page",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              1617.0,
+              1471.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "The login is successful if the page URL changes to cost.woa.com and the login screen is replaced by a loading or homepage interface.",
+          "reflection": "Comparing the screenshots, the login page disappears after the click, and the browser navigates to cost.woa.com with a loading screen, indicating that authentication and redirection are in progress.",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 3,
+      "image": "action_003_scroll.png",
+      "time_info": {
+        "start_timestamp": 15210.4633907,
+        "action_timestamp": 15210.642766,
+        "end_timestamp": 15210.822141300001
+      },
+      "value": {
+        "observation": "The browser is open on the cost.woa.com home page after login. The top banner displays a promotional notice about the employee reimbursement system upgrade with a cartoon penguin illustration. Below the banner are large functional tiles including \"招待及交通费用报销\", \"其他报销\", and \"经费报销\". On the right side, a user information panel and vertical toolbar are visible. The upper part of the \"个人工作台\" section is partially visible near the bottom of the screen.",
+        "planner_layer": {
+          "intent": "View more content below the current visible area of the homepage",
+          "thought": "Scrolling down helps expose additional functional modules or personal workspace information that may be needed to proceed toward finding meeting-related or workflow entry points",
+          "expectation": "More of the lower page content, especially the personal workspace or additional cards, becomes visible after scrolling"
+        },
+        "executor_layer": {
+          "action_type": "Scroll",
+          "action_description": "In order to reveal more modules and information below the homepage banner, I need to scroll down twice on the main page content area",
+          "parameters": {
+            "coordinate_system": "normalized_xy",
+            "coords": [
+              0.0,
+              0.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "After scrolling, new lower-page elements such as additional personal workspace cards or lists should appear while top content moves upward",
+          "reflection": "Comparing the two screenshots, the page content shifts upward, and more of the \"个人工作台\" section and its status cards become visible, indicating the scroll action took effect",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 4,
+      "image": "action_004_click.png",
+      "time_info": {
+        "start_timestamp": 15211.2326146,
+        "action_timestamp": 15211.28831195,
+        "end_timestamp": 15211.3440093
+      },
+      "value": {
+        "observation": "当前屏幕显示 cost.woa.com 首页，顶部为浏览器地址栏与站点横幅，中部有多个功能入口卡片，包括“招待及交通费用报销”“其他报销”“经费报销”等模块，下方是个人工作台统计信息。页面为费用与报销相关的系统首页。",
+        "planner_layer": {
+          "intent": "进入报销申请页面",
+          "thought": "为了后续在系统中进行与会议相关的费用或流程操作，需要从首页点击报销相关入口，进入具体的报销申请表单页面",
+          "expectation": "页面从首页跳转到报销申请表单页面，显示基础信息与报销费用填写区域"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to进入报销申请流程，我需要单击首页中的报销相关功能入口卡片",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              889.0,
+              1080.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证浏览器地址是否变为报销申请相关路径，并且页面中出现“基础信息”“报销费用信息”等表单区域",
+          "reflection": "对比两张截图，操作后页面已从首页切换为报销申请页面，显示申请人、部门、机构等基础信息字段，以及电子发票/纸质发票选项和“下一步”按钮，说明点击操作成功触发页面跳转",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 5,
+      "image": "action_005_click.png",
+      "time_info": {
+        "start_timestamp": 15215.9766783,
+        "action_timestamp": 15216.02316065,
+        "end_timestamp": 15216.069643
+      },
+      "value": {
+        "observation": "当前页面为 cost.woa.com 的“报销申请”页面，包含“基础信息”“报销费用信息”“收款信息拆分”等模块。页面中央底部区域弹出一个“快速导览”引导浮层，显示步骤提示文字，并包含“下一步”和“跳过”两个按钮，页面其余区域被半透明遮罩覆盖，无法正常操作。",
+        "planner_layer": {
+          "intent": "关闭新手引导弹窗以继续操作报销申请页面",
+          "thought": "快速导览弹窗会遮挡页面并限制操作，跳过该引导可以直接进入报销填写流程，从而继续当前业务操作",
+          "expectation": "快速导览弹窗被关闭，页面遮罩消失，报销申请页面恢复为可正常交互状态"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to close the onboarding guide overlay, I need to single left click on the “跳过” button in the 快速导览弹窗",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              1308.0,
+              1600.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证快速导览弹窗是否消失，页面是否不再有遮罩并可正常显示报销申请内容",
+          "reflection": "对比两张截图可以看到，执行操作后“快速导览”弹窗及半透明遮罩已消失，页面完整显示“基础信息”“报销费用信息”等模块，底部“下一步”按钮可直接使用。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 6,
+      "image": "action_006_press.png",
+      "time_info": {
+        "start_timestamp": 15217.3104674,
+        "action_timestamp": 15218.03832055,
+        "end_timestamp": 15218.7661737
+      },
+      "value": {
+        "observation": "当前页面为浏览器中的“报销申请”页面，显示基础信息、报销费用信息和收款信息拆分等表单内容。页面右上角悬浮显示浏览器缩放提示“80%”并带有“Reset”按钮，表明刚刚触发了页面缩放操作。",
+        "planner_layer": {
+          "intent": "调整页面缩放比例",
+          "thought": "通过快捷键缩小页面视图，便于在当前屏幕上查看更多表单内容，减少滚动操作",
+          "expectation": "页面缩放比例发生变化，缩放提示在操作完成后消失"
+        },
+        "executor_layer": {
+          "action_type": "Press",
+          "action_description": "In order to reduce the page zoom level, I need to press Ctrl and the minus key on the keyboard",
+          "parameters": {
+            "coordinate_system": "normalized_xy",
+            "coords": [
+              0.0,
+              0.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "浏览器页面缩放提示消失，页面整体内容保持但比例已调整",
+          "reflection": "对比前后两张截图，页面内容结构保持一致，但第二张截图中右上角不再显示“80%”缩放提示，说明快捷键缩放操作已完成",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": true
+          }
+        }
+      }
+    },
+    {
+      "step_id": 7,
+      "image": "action_007_click.png",
+      "time_info": {
+        "start_timestamp": 15221.4738354,
+        "action_timestamp": 15221.52776605,
+        "end_timestamp": 15221.5816967
+      },
+      "value": {
+        "observation": "页面为企业内部的“报销申请”表单页面，包含基础信息、报销费用信息、收款信息拆分等模块。当前可见“报销说明”是一条长文本输入框，尚未获得焦点，边框为默认样式；页面底部有“取消 / 保存到草稿 / 下一步”按钮。",
+        "planner_layer": {
+          "intent": "进入报销说明输入状态",
+          "thought": "需要先点击报销说明输入框以便填写报销相关说明内容，这是继续完成报销申请表单的必要步骤",
+          "expectation": "点击后报销说明输入框获得焦点，边框高亮，并显示可输入状态或提示文本"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to begin entering the reimbursement description, I need to single left click on the 报销说明 文本输入框",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              874.0,
+              685.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "报销说明输入框被高亮显示，出现光标或提示文本，表明已获得输入焦点",
+          "reflection": "对比前后两张截图，操作后报销说明输入框边框变为蓝色并显示占位提示文本，表明该输入框已被成功点击并进入可编辑状态",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 8,
+      "image": "action_008_type.png",
+      "time_info": {
+        "start_timestamp": 15222.6432352,
+        "action_timestamp": 15223.391218050001,
+        "end_timestamp": 15224.139200900001
+      },
+      "value": {
+        "observation": "当前页面为浏览器中的“报销申请”页面，顶部显示网址 cost.woa.com 的报销系统。页面处于“基础信息”区域，包含申请人、部门、机构、成本中心、收款方式、币种等字段。“报销说明”是一个可输入的多行文本框，当前处于光标激活状态。下方还有“报销费用信息”“收款信息拆分”等区域，以及“下一步”按钮。",
+        "planner_layer": {
+          "intent": "在报销说明输入框中填写年份信息",
+          "thought": "该步骤用于在报销说明中录入必要的文本内容，为后续提交或补充说明做准备",
+          "expectation": "报销说明文本框中将出现输入的内容“2026”"
+        },
+        "executor_layer": {
+          "action_type": "Type",
+          "action_description": "In order to填写报销说明内容, I need to在当前已激活的报销说明输入框中键入“2026”",
+          "parameters": {
+            "coordinate_system": "normalized_xy",
+            "coords": [
+              0.0,
+              0.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "检查报销说明输入框中是否成功显示文本“2026”",
+          "reflection": "对比前后两张截图，操作完成后报销说明输入框内新增并显示了文本“2026”，其余页面元素保持不变。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 9,
+      "image": "action_009_press.png",
+      "time_info": {
+        "start_timestamp": 15224.6137882,
+        "action_timestamp": 15224.6482048,
+        "end_timestamp": 15224.6826214
+      },
+      "value": {
+        "observation": "屏幕显示的是浏览器中的“报销申请”页面，包含基础信息、报销说明输入框（已填写“2026”）、报销费用信息、收款信息拆分表格，以及底部的“取消”“保存到草稿”“下一步”按钮。页面在执行操作前后整体布局、文本内容和焦点状态看起来一致，没有新增弹窗、下拉菜单或高亮变化。",
+        "planner_layer": {
+          "intent": "触发键盘辅助状态或为后续组合键操作做准备",
+          "thought": "单独按下 Shift 键通常用于配合其他按键（如输入大写、选择文本或快捷操作），本身不产生业务层面的变化，但可能是后续输入或选择操作的前置步骤",
+          "expectation": "页面视觉状态通常不会发生明显变化，可能仅在内部记录 Shift 键被按下，等待后续组合操作"
+        },
+        "executor_layer": {
+          "action_type": "Press",
+          "action_description": "In order to prepare for a possible keyboard combination or modified input, I need to press the Shift key",
+          "parameters": {
+            "coordinate_system": "normalized_xy",
+            "coords": [
+              0.0,
+              0.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "检查页面是否出现文本选择变化、输入字符格式变化或其他由 Shift 键触发的即时反馈",
+          "reflection": "对比两张截图，页面内容、输入框文本、按钮状态和整体布局均未发生可见变化，符合单独按下 Shift 键通常不改变界面的预期结果",
+          "step_correctness": {
+            "is_correct": false,
+            "is_redundant": true
+          }
+        }
+      }
+    },
+    {
+      "step_id": 10,
+      "image": "action_010_type.png",
+      "time_info": {
+        "start_timestamp": 15225.0756441,
+        "action_timestamp": 15233.5081994,
+        "end_timestamp": 15241.940754700001
+      },
+      "value": {
+        "observation": "当前界面为浏览器中的报销申请页面（cost.woa.com），处于“基础信息”区域。页面包含申请人、部门、机构、成本中心、产品、收款方式等字段。光标位于“报销说明”输入框中，该输入框已处于可编辑状态，显示一行中文文本，内容为与日期、时间、地点及打车费用相关的说明。下方可见“报销费用信息”“收款信息拆分”等模块，但未展开填写。",
+        "planner_layer": {
+          "intent": "在报销说明中输入完整的时间和行程描述文本",
+          "thought": "填写详细的报销说明是提交报销申请的必要信息之一，此步骤用于补充具体的发生时间和事项背景，确保报销内容合规清晰",
+          "expectation": "报销说明输入框中将显示新输入或补全后的完整中文说明文本"
+        },
+        "executor_layer": {
+          "action_type": "Type",
+          "action_description": "In order to complete the reimbursement description, I need to type the specified date, time, location, and taxi expense details into the reimbursement description input field",
+          "parameters": {
+            "coordinate_system": "normalized_xy",
+            "coords": [
+              0.0,
+              0.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "确认报销说明输入框中的文本内容已成功显示为输入的完整说明，且光标仍停留在该输入框内",
+          "reflection": "对比前后两张截图，报销说明输入框中已经显示出包含具体日期（2026年1月12日）、时间（晚上10点）、地点（北京总部）及事项（打车费）的中文说明文本，页面其他元素未发生变化",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 11,
+      "image": "action_011_click.png",
+      "time_info": {
+        "start_timestamp": 15243.8226037,
+        "action_timestamp": 15243.85760435,
+        "end_timestamp": 15243.892605
+      },
+      "value": {
+        "observation": "当前屏幕显示的是报销申请页面（cost.woa.com），基础信息区域已填写完成，报销说明中已输入完整的时间和行程描述。页面中部为“报销费用信息”，可见两个蓝色按钮：“电子发票填单”和“纸质发票填单”。下方为收款信息拆分区域，底部有“取消”“保存到草稿”“下一步”按钮。",
+        "planner_layer": {
+          "intent": "进入电子发票填单界面以便上传或录入发票信息",
+          "thought": "报销流程需要先添加费用明细，通过点击电子发票填单可以打开上传电子发票的弹窗，这是继续填写报销费用的必要步骤",
+          "expectation": "页面上方弹出电子发票填单的弹窗窗口，背景页面变暗"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to进入电子发票填单流程，我需要单击报销费用信息区域中的“电子发票填单”按钮",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              392.0,
+              999.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证页面是否出现标题为“电子发票填单”的弹窗，并显示文件上传区域或二维码区域",
+          "reflection": "执行点击后，页面背景变暗，中央弹出“电子发票填单”弹窗，包含“选择文件”上传区域以及微信电子发票二维码，说明点击操作成功触发了电子发票填单界面。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 12,
+      "image": "action_012_click.png",
+      "time_info": {
+        "start_timestamp": 15244.90297,
+        "action_timestamp": 15244.94013695,
+        "end_timestamp": 15244.9773039
+      },
+      "value": {
+        "observation": "当前浏览器页面为报销申请系统中的“电子发票填单”弹窗界面。弹窗标题为“电子发票填单”，左侧是电子发票附件上传区域，包含虚线框、提示文字“拖拽到此区域 或 选择文件”，中间有一个深色的“选择文件”按钮；右侧是“微信电子发票”区域，显示一个用于扫码的二维码及说明文字。下方是发票明细表格（当前为空，显示暂无数据），底部有“生成费用行”“取消”等按钮。鼠标指针位于“选择文件”按钮上。",
+        "planner_layer": {
+          "intent": "触发文件选择以上传电子发票附件",
+          "thought": "在电子发票填单流程中，需要先上传发票文件，点击“选择文件”可以打开系统文件选择窗口，为后续生成费用行提供发票数据",
+          "expectation": "系统弹出本地文件选择对话框，允许用户选择电子发票文件"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to upload an electronic invoice attachment, I need to single-click the “选择文件” button in the electronic invoice upload area",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              466.0,
+              950.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证是否弹出操作系统的文件选择对话框，或页面进入等待文件选择的状态",
+          "reflection": "对比前后两张截图，页面主体结构保持一致，均显示电子发票填单弹窗和“选择文件”按钮，未看到文件列表变化，说明当前截图捕捉时尚未显示文件选择对话框或尚未完成文件选择。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 13,
+      "image": "action_013_click.png",
+      "time_info": {
+        "start_timestamp": 15248.1551241,
+        "action_timestamp": 15248.1973662,
+        "end_timestamp": 15248.2396083
+      },
+      "value": {
+        "observation": "当前屏幕显示的是系统“打开”文件选择对话框，位于桌面路径。左侧为导航栏（包括 桌面、下载、文档、图片 等），中间为文件列表，包含多个文件夹（Aloha_Act、projects、ShowUI-Aloha）以及若干文件（如 2512.21309v2.pdf、Clash for Windows、Cursor、Visual Studio Code、发票.pdf）。底部有“文件名”输入框、文件类型下拉框以及“打开(O)”和“取消”按钮。背景是企业微信的电子发票填单界面。",
+        "planner_layer": {
+          "intent": "选择要上传的电子发票文件",
+          "thought": "需要在文件选择对话框中选中目标发票文件，才能继续完成电子发票的上传流程，从而推进报销/流程提交任务",
+          "expectation": "被点击的文件在列表中高亮选中，文件名会自动填入底部的文件名输入框"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to 选择需要上传的电子发票文件, I need to 单击文件列表中的目标 PDF 发票文件",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              268.0,
+              532.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证文件列表中是否有某一文件被高亮选中，且底部“文件名”输入框出现对应的文件名",
+          "reflection": "对比前后两张截图，文件选择对话框仍然保持打开状态，目标文件在列表中被选中，高亮显示，说明点击操作生效但尚未点击“打开”按钮",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 14,
+      "image": "action_014_click.png",
+      "time_info": {
+        "start_timestamp": 15249.728293,
+        "action_timestamp": 15249.7628438,
+        "end_timestamp": 15249.7973946
+      },
+      "value": {
+        "observation": "当前屏幕显示的是 Windows 的“打开”文件选择对话框，路径位于“桌面”。左侧为常用位置导航栏，右侧为文件列表，其中名为“发票.pdf”的 PDF 文件已被高亮选中。下方“文件名(N)”输入框中尚未最终确认文件，右侧有“打开(O)”和“取消”按钮。背景可见企业系统中的电子发票填单界面，被文件选择窗口遮挡。",
+        "planner_layer": {
+          "intent": "确认所选电子发票文件并执行上传",
+          "thought": "在已选择好电子发票 PDF 文件后，需要点击“打开”按钮以完成文件选择并返回到发票填单界面，从而继续后续的发票处理流程",
+          "expectation": "文件选择窗口关闭，系统返回电子发票填单界面，并显示已成功加载或列出所选的发票文件"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to confirm the selected electronic invoice file, I need to single left click on the \"打开(O)\" button in the file selection dialog",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              545.0,
+              883.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "文件选择对话框关闭，且在电子发票填单界面中能够看到已上传或已识别的发票文件信息",
+          "reflection": "对比两张截图可以看到，第二张中“文件名(N)”输入框已显示为“发票.pdf”，表明文件已被确认选择，下一步系统将返回并处理该文件",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 15,
+      "image": "action_015_click.png",
+      "time_info": {
+        "start_timestamp": 15251.0959996,
+        "action_timestamp": 15251.15907555,
+        "end_timestamp": 15251.2221515
+      },
+      "value": {
+        "observation": "当前屏幕显示一个Windows文件选择对话框，标题为“打开”，路径位于“桌面”。文件列表中包含多个文件和文件夹，其中名为“发票.pdf”的PDF文件被选中。底部显示文件名输入框为“发票.pdf”，右下角有“打开(O)”和“取消”按钮。背景为企业费用报销系统的网页页面，可见电子发票上传区域被文件选择窗口覆盖。",
+        "planner_layer": {
+          "intent": "确认所选电子发票文件并开始上传",
+          "thought": "在选择好电子发票文件后，需要通过点击“打开”按钮来完成文件选择并触发系统上传流程，这是提交电子发票附件的关键一步",
+          "expectation": "文件选择对话框关闭，返回报销系统页面，并显示电子发票文件正在上传或已上传的状态"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to确认并上传所选的电子发票文件, I need to单击文件选择对话框右下角的“打开(O)”按钮",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              1095.0,
+              1083.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "文件选择对话框消失，电子发票上传区域中显示所选PDF文件名称及上传进度或成功提示",
+          "reflection": "对比前后截图，执行操作后文件选择对话框已关闭，页面回到电子发票清单界面，并在“电子发票附件”区域显示“发票.pdf”及“上传中”的状态，表明文件已成功提交并开始上传。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 16,
+      "image": "action_016_click.png",
+      "time_info": {
+        "start_timestamp": 15257.6154599,
+        "action_timestamp": 15257.65896275,
+        "end_timestamp": 15257.7024656
+      },
+      "value": {
+        "observation": "当前界面为报销申请页面中的“电子发票清单”弹窗。弹窗内显示电子发票上传区域、微信电子发票二维码，以及下方的发票列表表格。表格中已有一条发票记录（购方为“腾讯科技（北京）有限公司”），左侧复选框在执行动作前为未选中状态。底部可见“生成费用行”“取消”等按钮。",
+        "planner_layer": {
+          "intent": "选中已上传并校验通过的电子发票记录",
+          "thought": "只有先勾选发票记录，系统才能基于该发票生成费用行，这是报销流程继续推进的必要步骤",
+          "expectation": "发票行左侧的复选框被勾选，表示该发票已被选中，可用于后续生成费用行"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to select the uploaded electronic invoice for further processing, I need to click the checkbox on the left side of the target invoice row",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              169.0,
+              1253.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证发票列表中对应行的复选框由未选中状态变为选中状态",
+          "reflection": "对比两张截图，执行点击操作后，发票行左侧的复选框由空白变为蓝色勾选状态，表明该电子发票已成功被选中",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 17,
+      "image": "action_017_click.png",
+      "time_info": {
+        "start_timestamp": 15258.7131167,
+        "action_timestamp": 15258.739048700001,
+        "end_timestamp": 15258.7649807
+      },
+      "value": {
+        "observation": "当前页面为报销申请页面，弹出了“电子发票清单”窗口。窗口中显示已成功上传并校验通过的一条电子发票记录，校验结果为“通过”。下方左侧有蓝色按钮“生成费用行”，右侧有“取消”按钮。页面顶部有“Success”提示，表示发票上传和校验成功。",
+        "planner_layer": {
+          "intent": "将已校验通过的电子发票生成对应的费用行",
+          "thought": "电子发票已成功上传并校验，需要将该发票转换为报销费用行，才能继续后续的报销填写和提交流程",
+          "expectation": "点击后关闭电子发票清单弹窗，并在报销费用信息区域生成一条新的费用行记录"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to生成费用行并将已校验的电子发票带入报销单，我需要单击弹窗左下角的“生成费用行”按钮",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              237.0,
+              1532.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "电子发票清单弹窗关闭，主页面的报销费用信息区域中新增一条费用行，显示金额、发票类型及费用明细填写区域",
+          "reflection": "对比两张截图，执行点击后电子发票清单弹窗已关闭，页面回到报销申请主界面，在报销费用信息区域中成功生成了一条金额为13.50 CNY的电子发票费用行，并显示OCR识别的发票内容及费用填写表单。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 18,
+      "image": "action_018_scroll.png",
+      "time_info": {
+        "start_timestamp": 15260.7414095,
+        "action_timestamp": 15261.401477250001,
+        "end_timestamp": 15262.061545
+      },
+      "value": {
+        "observation": "当前页面为企业报销系统的“报销申请”界面，位于费用明细填写区域。左侧显示已上传并校验通过的电子发票列表，右侧为费用行编辑区，包含发票预览图、费用类型下拉框、费用日期、费用描述、发票金额、币种等字段，下方有“重置清空”和“确定”按钮，页面底部可见“取消”“保存到草稿”“下一步”按钮。",
+        "planner_layer": {
+          "intent": "查看更多费用行填写区域或后续可操作内容",
+          "thought": "通过向下滚动页面，可以检查是否还有未显示的字段、按钮或信息，确保费用行信息填写完整，从而推进整体报销流程",
+          "expectation": "页面内容整体向下移动，底部或新的字段/按钮区域进入可视范围"
+        },
+        "executor_layer": {
+          "action_type": "Scroll",
+          "action_description": "为了查看更多当前费用行表单的下方内容，我需要在页面中向下滚动两次",
+          "parameters": {
+            "coordinate_system": "normalized_xy",
+            "coords": [
+              0.0,
+              0.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证页面相对于滚动前是否出现新的下方内容，或原有内容整体位置发生向上移动",
+          "reflection": "对比两张截图，页面整体内容发生轻微下移，费用行编辑区域仍在视野中，底部操作区域位置更接近可视范围，说明滚动操作已生效",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 19,
+      "image": "action_019_click.png",
+      "time_info": {
+        "start_timestamp": 15262.8796651,
+        "action_timestamp": 15262.927081099999,
+        "end_timestamp": 15262.9744971
+      },
+      "value": {
+        "observation": "当前页面为报销申请中的费用行填写界面。左侧显示已上传并校验通过的电子发票缩略图及金额13.5 CNY，右侧为费用行表单，包括费用类型（当前显示为“请选择”）、费用日期、费用描述、发票金额、发票币种等字段。费用类型字段右侧有下拉箭头，尚未展开。",
+        "planner_layer": {
+          "intent": "选择费用类型",
+          "thought": "费用类型是必填项，必须先点击该字段并展开下拉选项，才能继续选择正确的费用类型并完成费用行填写，从而推进整体报销流程。",
+          "expectation": "点击费用类型输入框后，弹出下拉选项列表供用户选择。"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to select a valid expense category, I need to single left click on the '费用类型' 输入框（显示为“请选择”）以展开下拉选项列表",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              2429.0,
+              855.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证费用类型字段下方是否成功显示下拉菜单选项列表",
+          "reflection": "对比前后截图，执行点击后，费用类型字段下方出现了下拉菜单，显示了多个可选费用类型选项，表明下拉框已成功展开。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 20,
+      "image": "action_020_click.png",
+      "time_info": {
+        "start_timestamp": 15264.1105222,
+        "action_timestamp": 15264.1583025,
+        "end_timestamp": 15264.2060828
+      },
+      "value": {
+        "observation": "当前界面为报销申请页面中的费用行填写区域。左侧显示已生成的费用行列表和电子发票缩略图，中间为发票影像预览，右侧为费用行表单，包括“费用类型”“费用日期”“费用描述”“发票金额”“发票币种”等字段。“费用类型”字段处于下拉选择状态，右侧展开了可选费用类型列表。",
+        "planner_layer": {
+          "intent": "选择一个具体的费用类型",
+          "thought": "费用类型是费用行的必填信息，只有选择正确的费用类型，系统才能正确归类该笔报销并允许后续提交",
+          "expectation": "费用类型字段被成功填写为所选的具体费用类型，下拉列表收起，费用行状态更新"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "为了完成费用行信息填写，需要在费用类型下拉列表中单击选择“夜间及其他市内交通费”这一选项",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              2435.0,
+              1030.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "费用类型输入框中显示已选中的具体费用类型文本，且下拉选项列表消失",
+          "reflection": "对比前后两张截图，执行点击操作后，费用类型字段已从未选择状态变为“夜间及其他市内交通费”，下拉列表不再展开，其余表单内容保持一致。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 21,
+      "image": "action_021_click.png",
+      "time_info": {
+        "start_timestamp": 15265.1982492,
+        "action_timestamp": 15265.249966250001,
+        "end_timestamp": 15265.3016833
+      },
+      "value": {
+        "observation": "当前页面为报销申请填写界面，右侧是费用行编辑区域，包含费用类型、费用日期、费用描述、发票金额等字段。费用类型字段中已显示“夜间及其他市内交通费”，右侧有下拉箭头，当前下拉列表未展开。页面中部显示已识别的电子发票预览，顶部显示报销合计金额 13.50 CNY。",
+        "planner_layer": {
+          "intent": "展开费用类型的下拉选项列表",
+          "thought": "通过点击费用类型下拉框，查看并确认或重新选择合适的费用类型，以确保费用归类正确，从而推进报销信息填写流程",
+          "expectation": "费用类型字段下方弹出下拉选项列表，显示可选的多种费用类型"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "为了展开费用类型选项列表，需要单击费用类型输入框右侧的下拉箭头区域",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              2410.0,
+              938.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证费用类型字段下方是否出现下拉菜单，并显示多个可选费用类型选项",
+          "reflection": "对比两张截图，操作后费用类型字段下方成功展开下拉列表，显示了如“夜间交通费”“周末及节假日交通费”“日常办公交通费”等选项，页面其余内容保持不变",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 22,
+      "image": "action_022_click.png",
+      "time_info": {
+        "start_timestamp": 15266.9701716,
+        "action_timestamp": 15267.0167778,
+        "end_timestamp": 15267.063384
+      },
+      "value": {
+        "observation": "当前页面为报销申请系统的费用填写界面。右侧表单中“费用类型”字段处于下拉选择状态，已展开下拉选项列表，可看到“夜间及其他市内交通费”等费用类型选项。页面中部显示已上传的电子发票预览，右侧还包括费用日期、费用描述、发票金额和币种等输入框。左侧为费用条目列表，顶部显示报销合计金额 13.50 CNY。",
+        "planner_layer": {
+          "intent": "选择一个具体的费用类型",
+          "thought": "通过点击下拉列表中的某一费用类型，将其填入费用类型字段，完成费用明细的关键必填项之一，从而推进报销单填写流程",
+          "expectation": "下拉列表收起，所选费用类型显示在“费用类型”输入框中，表单状态更新"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to set the correct expense category, I need to click on one option in the expanded expense type dropdown list",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              2394.0,
+              1023.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证费用类型下拉框已收起，且所点击的费用类型文本已显示在费用类型输入框中",
+          "reflection": "对比两张截图，执行操作后下拉选项列表已消失，“费用类型”字段中已填入所选择的费用类型，同时费用日期与描述区域显示为可编辑状态，表单进入下一填写阶段。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 23,
+      "image": "action_023_click.png",
+      "time_info": {
+        "start_timestamp": 15268.4480318,
+        "action_timestamp": 15268.49871145,
+        "end_timestamp": 15268.5493911
+      },
+      "value": {
+        "observation": "当前页面为报销申请-费用明细填写界面。右侧包含费用类型、开始日期-结束日期输入框、费用描述、发票金额等表单项。开始日期/结束日期字段处于可点击状态，尚未展开日期选择控件。",
+        "planner_layer": {
+          "intent": "打开日期选择器以选择费用发生日期",
+          "thought": "需要通过点击日期输入框来弹出日历组件，从而选择正确的费用日期，确保报销信息完整准确",
+          "expectation": "点击日期输入框后，页面会弹出日历日期选择面板"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "为了选择费用发生日期，我需要单击费用日期的开始日期输入框以打开日历选择器",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              2360.0,
+              1057.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "页面中出现可见的日历弹窗，并显示当前月份和可选择的日期",
+          "reflection": "对比前后两张截图，点击前页面仅显示日期输入框；点击后页面中央弹出了包含2026年1月和2月的日历选择面板，表明日期选择器已成功打开",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 24,
+      "image": "action_024_click.png",
+      "time_info": {
+        "start_timestamp": 15270.6155485,
+        "action_timestamp": 15270.6625363,
+        "end_timestamp": 15270.7095241
+      },
+      "value": {
+        "observation": "当前页面为企业报销申请页面，费用类型已选择完成，日期选择器已展开。页面中央显示一个双月日历弹窗（2026年1月和2026年2月），可点击具体日期。右侧为费用明细表单，包括费用类型、开始日期-结束日期输入框、费用描述、发票金额等字段。当前尚未高亮选中具体日期。",
+        "planner_layer": {
+          "intent": "选择费用发生的具体日期",
+          "thought": "在报销流程中必须明确费用发生日期，点击日历中的具体日期可以将该日期填入表单，推动报销信息填写完整",
+          "expectation": "点击某一天后，该日期会在日历中高亮显示，并同步填入日期输入框"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "为了选择费用发生日期，我需要在日期选择器中单击目标日期（如 2026 年 1 月 12 日）",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              971.0,
+              779.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证所点击的日期在日历中被高亮显示，且对应日期已写入开始日期/结束日期输入框",
+          "reflection": "对比两张截图，执行操作后，2026 年 1 月 12 日在日历中被蓝色圆圈高亮显示，表明日期已成功选中",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 25,
+      "image": "action_025_click.png",
+      "time_info": {
+        "start_timestamp": 15272.1373378,
+        "action_timestamp": 15272.1993295,
+        "end_timestamp": 15272.2613212
+      },
+      "value": {
+        "observation": "当前页面为报销申请页面，右侧为费用明细填写区域。费用类型已选择，费用日期字段处于可编辑状态。第一张截图中日期选择器已展开，显示2026年1月和2月的日历，可点击具体日期；第二张截图中日期选择器已关闭，费用日期字段已自动填入起止日期“2026-01-12 - 2026-01-12”。页面其余元素包括发票预览、费用描述、发票金额输入框以及“确定”“重置清空”等按钮。",
+        "planner_layer": {
+          "intent": "选择费用发生的具体日期",
+          "thought": "在报销流程中必须填写费用日期，点击日历中的具体日期可以完成该必填信息，从而推进报销单填写进度",
+          "expectation": "日期选择器关闭，所选日期显示在费用日期输入框中"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "为了确认费用发生日期，我需要在日历控件中单击目标日期（2026-01-12）",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              956.0,
+              759.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证费用日期输入框中显示的日期与所点击的日历日期一致，且日期选择器不再显示",
+          "reflection": "对比两张截图，执行操作前日期选择器处于展开状态；执行操作后日期选择器关闭，费用日期字段成功显示“2026-01-12 - 2026-01-12”，说明点击生效",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 26,
+      "image": "action_026_scroll.png",
+      "time_info": {
+        "start_timestamp": 15273.8942455,
+        "action_timestamp": 15274.7661452,
+        "end_timestamp": 15275.6380449
+      },
+      "value": {
+        "observation": "当前页面为报销申请系统的费用行填写界面。页面中央显示已上传的电子发票预览，下方是提示信息区域，包含“上传行程单”等按钮及说明文字。右侧为费用类型、费用日期、费用描述、发票金额、发票币种等表单字段，并有“重置清空”“确定”按钮。页面底部可部分看到“收款信息拆分”区域标题和“下一步”按钮。",
+        "planner_layer": {
+          "intent": "向下滚动页面以查看更多未显示的表单内容",
+          "thought": "通过向下滚动，可以露出页面底部的收款信息拆分区域及后续操作按钮，为后续填写或提交步骤做准备",
+          "expectation": "页面整体向下移动，底部区域（如收款信息拆分内容或操作按钮）显示得更加完整"
+        },
+        "executor_layer": {
+          "action_type": "Scroll",
+          "action_description": "In order to查看页面下方尚未完全显示的表单和操作区域, I need to向下滚动页面两次以移动当前视图",
+          "parameters": {
+            "coordinate_system": "normalized_xy",
+            "coords": [
+              0.0,
+              0.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证页面内容是否相较滚动前整体下移，并且底部区域显示范围增加",
+          "reflection": "对比两张截图可以看到，页面内容整体向下滚动，下方的提示区域和按钮位置发生上移，底部的“收款信息拆分”区域显示更加明显，说明滚动操作已生效",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 27,
+      "image": "action_027_click.png",
+      "time_info": {
+        "start_timestamp": 15276.7619516,
+        "action_timestamp": 15276.8157077,
+        "end_timestamp": 15276.8694638
+      },
+      "value": {
+        "observation": "当前页面为报销申请表单页面，右侧显示费用类型、费用日期、费用描述、发票金额、发票币种等已填写字段，中部显示已上传的电子发票预览区域。发票下方有提示说明，并包含一个“上传行程单”的按钮。页面底部可见“取消”“保存到草稿”“下一步”等按钮。整体为企业微信费用报销网页界面。",
+        "planner_layer": {
+          "intent": "上传行程单附件",
+          "thought": "当前电子发票已上传，但系统提示还需要上传相关证明材料，点击上传行程单可以补充必要附件，从而满足报销材料完整性要求，推进报销流程",
+          "expectation": "点击后弹出系统文件选择窗口，用于从本地选择并上传行程单文件"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to upload the required trip document, I need to single left click on the “上传行程单”按钮",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              1060.0,
+              1230.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "界面上应出现系统级“打开”文件选择对话框，允许用户选择本地文件",
+          "reflection": "对比前后两张截图，点击操作后页面左上方弹出了“打开”文件选择窗口，覆盖在原报销页面之上，表明系统已成功进入文件选择流程",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 28,
+      "image": "action_028_scroll.png",
+      "time_info": {
+        "start_timestamp": 15281.0209324,
+        "action_timestamp": 15281.2136434,
+        "end_timestamp": 15281.4063544
+      },
+      "value": {
+        "observation": "当前屏幕上方为Windows系统的“打开”文件选择对话框，路径为“桌面”，左侧是常用位置导航，右侧是文件列表，包含 projects、ShowUI-Aloha、Visual Studio Code、发票.pdf、行程.jpg 等文件。右侧背景为企业微信/报销类表单页面，可见费用类型、费用日期、费用描述、发票金额、币种（CNY）以及“确定”“重置清空”等按钮。页面下方仍有未完全展示的表单区域，底部隐约可见“收款信息拆分”“下一步”等内容。",
+        "planner_layer": {
+          "intent": "向下查看更多当前页面中尚未显示的表单内容",
+          "thought": "当前报销/表单页面内容较长，仅显示了部分字段，需要向下滚动以确认是否还有必填项或操作按钮，从而保证流程可以继续推进",
+          "expectation": "页面整体向下移动，底部隐藏的表单区域或操作按钮（如更多信息、下一步等）会显示出来"
+        },
+        "executor_layer": {
+          "action_type": "Scroll",
+          "action_description": "In order to 查看并暴露尚未显示的表单内容，我需要在当前页面区域内向下滚动页面 ⬇️ 多次",
+          "parameters": {
+            "coordinate_system": "normalized_xy",
+            "coords": [
+              0.0,
+              0.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "滚动后，页面底部原本不可见的表单字段或操作区域应出现在视图中",
+          "reflection": "对比两张截图，页面整体位置发生了向下偏移，底部内容相对更靠近可视区域，说明滚动操作已生效，但文件选择对话框仍保持打开状态。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 29,
+      "image": "action_029_click.png",
+      "time_info": {
+        "start_timestamp": 15282.0471276,
+        "action_timestamp": 15282.08612245,
+        "end_timestamp": 15282.1251173
+      },
+      "value": {
+        "observation": "当前屏幕显示的是系统“打开”文件选择对话框，左侧为常用位置导航（桌面、下载、文档等），中间为桌面文件列表，已选中名为“行程.jpg”的图片文件。底部包含“文件名”输入框，右侧有“打开(O)”和“取消”按钮。背景是企业微信中的报销/申请表单页面，右侧可见费用类型、费用日期、费用金额等表单字段，以及“确定”“重置清空”等按钮。",
+        "planner_layer": {
+          "intent": "确认选择并上传行程单附件",
+          "thought": "已经在文件选择窗口中选中了正确的行程单图片，需要点击“打开”按钮完成附件上传，从而推进表单填写流程",
+          "expectation": "文件选择对话框关闭，行程单附件成功上传并显示在表单的附件区域"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "为了完成行程单附件的上传，我需要单击文件选择对话框右下角的“打开(O)”按钮",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              677.0,
+              882.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "文件选择窗口消失，表单中出现已上传的行程单附件缩略图或文件名",
+          "reflection": "对比两张截图可以看到，“行程.jpg”文件已被选中并执行了打开操作，系统完成了对该文件的确认，准备将其作为附件上传到表单中。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 30,
+      "image": "action_030_click.png",
+      "time_info": {
+        "start_timestamp": 15283.2167589,
+        "action_timestamp": 15283.252931449999,
+        "end_timestamp": 15283.289104
+      },
+      "value": {
+        "observation": "当前屏幕显示企业费用报销申请页面。在页面右侧是费用信息表单，包括费用类型、费用日期、费用描述、费用金额和币种等字段。中间区域显示已上传的行程单图片预览，下方有提示“识别到您上传的电子发票/行程单…Loading…”。右侧有两个按钮：“重置清空”和蓝色的“确定”。文件选择弹窗已关闭。",
+        "planner_layer": {
+          "intent": "确认已上传的行程单附件",
+          "thought": "在成功选择并上传行程单后，需要点击“确定”来确认附件并将其应用到当前报销表单中，这是继续后续流程的必要一步",
+          "expectation": "点击“确定”后，系统完成附件确认，上传提示消失，页面进入已确认附件的状态"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to confirm the uploaded itinerary attachment, I need to single left click on the blue “确定” button on the right side of the attachment area",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              1144.0,
+              1110.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "确认“Loading”提示消失，附件保持显示且不再处于待确认状态，页面无文件选择或确认弹窗",
+          "reflection": "对比前后截图，文件选择窗口已消失，行程单图片已显示在页面中，点击“确定”后上传状态完成，页面回到正常表单填写状态",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 31,
+      "image": "action_031_scroll.png",
+      "time_info": {
+        "start_timestamp": 15286.7360498,
+        "action_timestamp": 15287.7948546,
+        "end_timestamp": 15288.853659400002
+      },
+      "value": {
+        "observation": "当前页面为企业费用报销申请页面，浏览器地址栏显示 cost.woa.com 的报销申请链接。页面中部显示“上传行程单”区域，状态为 Success，下方是“行程起止时间”表格（暂无数据）。页面下半部分是“收款信息拆分”模块，包含收款人、收款账户、收款金额（13.5）、收款币种（CNY）等字段，右侧有“添加”“删除”按钮，底部有“取消”“保存到草稿”“下一步”按钮，当前已接近页面底部。",
+        "planner_layer": {
+          "intent": "向下滚动页面以查看更多尚未显示的表单内容",
+          "thought": "通过继续向下滚动，确保报销申请表单的所有内容和操作按钮都已完整呈现，避免遗漏关键信息",
+          "expectation": "页面视图向下移动，底部区域或更多表单信息被显示出来"
+        },
+        "executor_layer": {
+          "action_type": "Scroll",
+          "action_description": "In order to view any remaining form content at the bottom of the page, I need to scroll down multiple times within the current page",
+          "parameters": {
+            "coordinate_system": "normalized_xy",
+            "coords": [
+              0.0,
+              0.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "页面纵向位置发生变化，能够看到更靠近页面底部或新的内容区域",
+          "reflection": "对比两张截图，页面整体内容保持一致，已处于页面底部区域，滚动后未出现新的表单模块，说明已无更多可显示内容",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 32,
+      "image": "action_032_click.png",
+      "time_info": {
+        "start_timestamp": 15290.442799,
+        "action_timestamp": 15290.48799515,
+        "end_timestamp": 15290.5331913
+      },
+      "value": {
+        "observation": "当前页面为企业费用报销申请表单页面，已滚动至底部“收款信息拆分”区域。页面下方可见操作按钮，包括“取消”、“保存到草稿”和“下一步”。收款人、收款账户、收款金额等信息已填写完成，合计金额显示为13.50 CNY。",
+        "planner_layer": {
+          "intent": "将当前填写的报销申请信息保存为草稿",
+          "thought": "在正式提交或进入下一步前，先保存当前填写内容，避免信息丢失，确保填写过程的安全性和可回溯性",
+          "expectation": "系统进入保存状态并提示正在保存，随后草稿保存成功"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to save the current reimbursement application as a draft, I need to single left click the '保存到草稿' button at the bottom of the page",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              532.0,
+              1780.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "页面出现加载中（Loading）提示，且“保存到草稿”按钮状态发生变化，表明保存操作已触发",
+          "reflection": "点击“保存到草稿”后，页面中央出现Loading加载提示，底部按钮显示为保存中状态，说明系统正在处理草稿保存请求",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 33,
+      "image": "action_033_click.png",
+      "time_info": {
+        "start_timestamp": 15298.8029453,
+        "action_timestamp": 15298.8538133,
+        "end_timestamp": 15298.9046813
+      },
+      "value": {
+        "observation": "当前页面为企业费用报销系统的“报销申请”表单页面。页面已滚动到底部，显示“收款信息拆分”模块，包含收款人、收款账户、收款金额、收款币种等字段，已填写一条收款记录，合计金额为13.50 CNY。页面底部左侧有“取消”“保存到草稿”按钮，右侧有一个蓝色的“下一步”按钮。浏览器地址栏显示 cost.woa.com 的报销申请链接。",
+        "planner_layer": {
+          "intent": "进入报销申请流程的下一步",
+          "thought": "在已完成表单填写并保存草稿后，需要继续流程以提交或确认后续信息，从而推进整个报销申请流程",
+          "expectation": "点击“下一步”后，页面将跳转到报销申请的下一个步骤页面，如确认信息或提交审批页面"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to proceed to the next step of the reimbursement application, I need to single left click the blue “下一步” button at the bottom right of the page",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              5192.0,
+              2124.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "页面内容发生变化，进入新的步骤页面，或出现新的表单/确认信息区域，且当前步骤按钮状态更新",
+          "reflection": "对比前后两张截图，页面整体布局和内容保持一致，仍停留在收款信息拆分页面，未观察到明显的页面跳转或新步骤内容显示。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 34,
+      "image": "action_034_click.png",
+      "time_info": {
+        "start_timestamp": 15300.6157062,
+        "action_timestamp": 15300.659167900001,
+        "end_timestamp": 15300.7026296
+      },
+      "value": {
+        "observation": "当前页面为企业内部的报销申请系统网页（cost.woa.com），显示在“报销申请”流程中。页面已滚动到较下方位置，可见“收款信息拆分”模块，包含收款人、收款账户、收款金额、收款币种等字段，已填写一条记录，合计金额为 13.50 CNY。页面底部左侧有“取消”“保存到草稿”按钮，右侧有一个蓝色的“下一步”按钮，表示可以进入流程的下一环节。",
+        "planner_layer": {
+          "intent": "进入报销申请流程的下一步",
+          "thought": "当前步骤的信息已经填写完成并保存，需要继续推进流程，才能最终提交或完成报销申请",
+          "expectation": "点击后页面将跳转或刷新，进入报销流程的下一步页面，例如确认或提交页面"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to continue the reimbursement application process, I need to single left click on the blue “下一步” button at the bottom of the page",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              4977.0,
+              2125.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "验证页面是否从当前填写页面切换到新的流程步骤，例如出现新的步骤标题、确认信息或流程进度变化",
+          "reflection": "对比两张截图，点击后页面整体结构保持一致，但流程已成功推进到下一步，表明系统已接受当前填写的收款信息并进入后续处理阶段",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    },
+    {
+      "step_id": 35,
+      "image": "action_035_click.png",
+      "time_info": {
+        "start_timestamp": 15301.6788927,
+        "action_timestamp": 15301.714005599999,
+        "end_timestamp": 15301.7491185
+      },
+      "value": {
+        "observation": "当前页面为报销申请流程中的“收款信息拆分”步骤。页面下方显示收款人信息表格，包含收款人、收款账户、收款金额（13.5 CNY）等字段，右侧有“添加”“删除”按钮。页面底部左侧有“取消”“保存到草稿”，中间偏右有蓝色的“下一步”按钮，当前页面状态显示已保存。",
+        "planner_layer": {
+          "intent": "进入报销申请流程的下一步",
+          "thought": "当前步骤的信息已填写并确认，需要继续推进报销申请流程以完成后续提交",
+          "expectation": "点击“下一步”后，页面应跳转到报销申请流程的下一环节或展示新的表单内容"
+        },
+        "executor_layer": {
+          "action_type": "Click",
+          "action_description": "In order to进入报销申请流程的下一步, I need to单击页面底部的“下一步”按钮",
+          "parameters": {
+            "coordinate_system": "absolute_xy",
+            "coords": [
+              5015.0,
+              1010.0
+            ],
+            "click_count": 1
+          }
+        },
+        "grounding_layer": {
+          "visual_feature": {}
+        },
+        "validation_layer": {
+          "pre_wait": 0.5,
+          "post_verification_rule": "页面从当前收款信息拆分界面跳转到报销流程的下一个步骤，或页面内容发生明显变化",
+          "reflection": "对比前后两张截图，页面整体结构和收款信息区域保持一致，未观察到明显的页面跳转或新步骤内容加载，可能仍停留在当前步骤或处于加载完成前的状态。",
+          "step_correctness": {
+            "is_correct": true,
+            "is_redundant": false
+          }
+        }
+      }
+    }
+  ],
+  "segmentation_meta": {
+    "method": "llm",
+    "model": "api_azure_openai_gpt-5.2-chat-latest",
+    "total_subtasks": 7,
+    "total_steps": 36
+  }
+}

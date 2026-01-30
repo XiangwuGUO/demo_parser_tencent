@@ -94,7 +94,6 @@ class SubtaskSegmenter:
         return TrajectoryOutputV2(
             task_meta=trajectory.task_meta,
             subtasks=subtasks,
-            traj=trajectory.traj,
             segmentation_meta=segmentation_meta,
         )
 
